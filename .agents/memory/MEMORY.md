@@ -1,0 +1,1 @@
+- [Mudra Mate auth + api-zod setup](mudra-mate-setup.md) — duplicate React fix, api-zod export conflict, replit-auth-web composite requirement

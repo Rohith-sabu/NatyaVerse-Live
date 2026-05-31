@@ -15,5 +15,8 @@
     "paths": {
       "@/*": ["./src/*"]
     }
-  }
+  },
+  "references": [
+    { "path": "../../lib/replit-auth-web" }
+  ]
 }

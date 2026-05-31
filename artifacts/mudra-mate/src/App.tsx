@@ -7,6 +7,8 @@ import Dashboard from "@/pages/Dashboard";
 import PracticeStudio from "@/pages/PracticeStudio";
 import MudraLibrary from "@/pages/MudraLibrary";
 import TeacherChat from "@/pages/TeacherChat";
+import Achievements from "@/pages/Achievements";
+import Profile from "@/pages/Profile";
 
 function Router() {
   return (
@@ -18,6 +20,8 @@ function Router() {
           <Route path="/practice" component={PracticeStudio} />
           <Route path="/library" component={MudraLibrary} />
           <Route path="/teacher" component={TeacherChat} />
+          <Route path="/achievements" component={Achievements} />
+          <Route path="/profile" component={Profile} />
           <Route component={NotFound} />
         </Switch>
       </main>

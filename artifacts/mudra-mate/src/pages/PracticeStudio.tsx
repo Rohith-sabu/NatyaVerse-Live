@@ -5,12 +5,16 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Progress } from "@/components/ui/progress";
 import { motion, AnimatePresence } from "framer-motion";
-import { Camera, CameraOff, Download, RefreshCw, Sparkles, Clock, Hand } from "lucide-react";
+import { Camera, CameraOff, Download, RefreshCw, Sparkles, Clock, Hand, Volume2, VolumeX, Save, CheckCircle2 } from "lucide-react";
 import { mudras, mudraFeedback } from "@/lib/data";
+import { speak, stop as stopVoice, isSupported as voiceSupported, mudraVoiceIntros } from "@/lib/voice";
+import { saveSession } from "@/lib/api";
+import { useAuth } from "@workspace/replit-auth-web";
 
 type FeedbackState = "idle" | "analyzing" | "ready";
 
 export default function PracticeStudio() {
+  const { isAuthenticated } = useAuth();
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -23,6 +27,9 @@ export default function PracticeStudio() {
   const [sessionSeconds, setSessionSeconds] = useState(0);
   const [accuracyScore, setAccuracyScore] = useState<number | null>(null);
   const [captured, setCaptured] = useState(false);
+  const [voiceEnabled, setVoiceEnabled] = useState(voiceSupported());
+  const [sessionSaved, setSessionSaved] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   const selectedMudra = mudras.find((m) => m.id === selectedMudraId)!;
 
@@ -38,14 +45,18 @@ export default function PracticeStudio() {
         videoRef.current.play();
       }
       setCameraActive(true);
+      setSessionSaved(false);
+      if (voiceEnabled) {
+        const intro = mudraVoiceIntros[selectedMudraId] ?? mudraVoiceIntros["default"];
+        setTimeout(() => speak(intro), 500);
+      }
     } catch {
-      setCameraError(
-        "Camera permission denied. Please allow camera access in your browser settings and try again."
-      );
+      setCameraError("Camera permission denied. Please allow camera access in your browser settings and try again.");
     }
-  }, []);
+  }, [voiceEnabled, selectedMudraId]);
 
   const stopCamera = useCallback(() => {
+    stopVoice();
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((t) => t.stop());
       streamRef.current = null;
@@ -56,13 +67,13 @@ export default function PracticeStudio() {
     setFeedbackState("idle");
     setFeedbackText("");
     setAccuracyScore(null);
+    setSessionSaved(false);
   }, []);
 
   useEffect(() => {
     return () => {
-      if (streamRef.current) {
-        streamRef.current.getTracks().forEach((t) => t.stop());
-      }
+      stopVoice();
+      if (streamRef.current) streamRef.current.getTracks().forEach((t) => t.stop());
     };
   }, []);
 
@@ -82,13 +93,29 @@ export default function PracticeStudio() {
     setFeedbackState("analyzing");
     setFeedbackText("");
     setAccuracyScore(null);
+    setSessionSaved(false);
     const score = Math.floor(Math.random() * 25) + 72;
     setTimeout(() => {
       const text = mudraFeedback[selectedMudraId] ?? mudraFeedback["default"];
       setFeedbackText(text);
       setAccuracyScore(score);
       setFeedbackState("ready");
+      if (voiceEnabled) speak(text);
     }, 2000);
+  };
+
+  const handleSaveSession = async () => {
+    if (accuracyScore === null || !isAuthenticated) return;
+    setSaving(true);
+    await saveSession({
+      mudraId: selectedMudraId,
+      mudraName: selectedMudra.name,
+      durationSeconds: sessionSeconds,
+      accuracyScore,
+      notes: feedbackText,
+    });
+    setSaving(false);
+    setSessionSaved(true);
   };
 
   const captureFrame = () => {
@@ -126,7 +153,6 @@ export default function PracticeStudio() {
           className="lg:col-span-2 space-y-4"
         >
           <div
-            data-testid="camera-feed"
             className="relative w-full aspect-video bg-foreground/5 rounded-xl overflow-hidden border border-border shadow-md"
           >
             <video
@@ -142,11 +168,7 @@ export default function PracticeStudio() {
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-muted/50">
                 <Camera size={48} className="text-muted-foreground" />
                 <p className="text-muted-foreground font-medium">Camera is off</p>
-                <Button
-                  data-testid="button-start-camera"
-                  onClick={startCamera}
-                  className="bg-primary text-primary-foreground hover:bg-primary/90"
-                >
+                <Button onClick={startCamera} className="bg-primary text-primary-foreground hover:bg-primary/90">
                   Start Camera
                 </Button>
               </div>
@@ -157,7 +179,7 @@ export default function PracticeStudio() {
                 <CameraOff size={40} className="text-destructive" />
                 <p className="text-destructive font-semibold">Camera Access Required</p>
                 <p className="text-muted-foreground text-sm max-w-xs">{cameraError}</p>
-                <Button data-testid="button-retry-camera" onClick={startCamera} variant="outline">
+                <Button onClick={startCamera} variant="outline">
                   <RefreshCw size={16} className="mr-2" />
                   Try Again
                 </Button>
@@ -168,16 +190,15 @@ export default function PracticeStudio() {
               <>
                 <div className="absolute top-3 left-3 flex items-center gap-2 bg-black/50 text-white px-3 py-1.5 rounded-full text-sm">
                   <Clock size={14} />
-                  <span data-testid="session-timer">{formatTime(sessionSeconds)}</span>
+                  <span>{formatTime(sessionSeconds)}</span>
                 </div>
-                <div className="absolute top-3 right-3">
+                <div className="absolute top-3 right-3 flex items-center gap-2">
                   <Badge className="bg-accent text-accent-foreground font-medium">
                     {selectedMudra.name}
                   </Badge>
                 </div>
                 <div className="absolute bottom-3 right-3 flex gap-2">
                   <Button
-                    data-testid="button-capture-frame"
                     size="sm"
                     variant="secondary"
                     onClick={captureFrame}
@@ -186,12 +207,7 @@ export default function PracticeStudio() {
                     <Download size={14} className="mr-1" />
                     {captured ? "Saved!" : "Capture"}
                   </Button>
-                  <Button
-                    data-testid="button-stop-camera"
-                    size="sm"
-                    variant="destructive"
-                    onClick={stopCamera}
-                  >
+                  <Button size="sm" variant="destructive" onClick={stopCamera}>
                     Stop
                   </Button>
                 </div>
@@ -211,23 +227,23 @@ export default function PracticeStudio() {
                   setFeedbackState("idle");
                   setFeedbackText("");
                   setAccuracyScore(null);
+                  setSessionSaved(false);
                 }}
               >
-                <SelectTrigger data-testid="select-mudra" className="bg-card">
+                <SelectTrigger className="bg-card">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   {mudras.map((m) => (
-                    <SelectItem key={m.id} value={m.id} data-testid={`option-mudra-${m.id}`}>
+                    <SelectItem key={m.id} value={m.id}>
                       {m.name} — {m.meaning}
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </div>
-            <div className="pt-5">
+            <div className="pt-5 flex items-center gap-2">
               <Button
-                data-testid="button-get-feedback"
                 onClick={getAIFeedback}
                 disabled={!cameraActive || feedbackState === "analyzing"}
                 className="bg-primary text-primary-foreground hover:bg-primary/90 gap-2"
@@ -235,6 +251,19 @@ export default function PracticeStudio() {
                 <Sparkles size={16} />
                 {feedbackState === "analyzing" ? "Analyzing..." : "Get AI Feedback"}
               </Button>
+              {voiceSupported() && (
+                <Button
+                  size="icon"
+                  variant="outline"
+                  onClick={() => {
+                    if (voiceEnabled) { stopVoice(); setVoiceEnabled(false); }
+                    else { setVoiceEnabled(true); }
+                  }}
+                  title={voiceEnabled ? "Mute voice" : "Enable voice"}
+                >
+                  {voiceEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
+                </Button>
+              )}
             </div>
           </div>
         </motion.div>
@@ -268,6 +297,20 @@ export default function PracticeStudio() {
                 <p className="text-sm font-medium text-foreground">Formation</p>
                 <p className="text-sm text-muted-foreground">{selectedMudra.description}</p>
               </div>
+              {voiceEnabled && (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="w-full mt-2 gap-2"
+                  onClick={() => {
+                    const intro = mudraVoiceIntros[selectedMudraId] ?? mudraVoiceIntros["default"];
+                    speak(intro);
+                  }}
+                >
+                  <Volume2 size={14} />
+                  Hear Instructions
+                </Button>
+              )}
             </CardContent>
           </Card>
 
@@ -287,7 +330,6 @@ export default function PracticeStudio() {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     className="text-sm text-muted-foreground"
-                    data-testid="feedback-idle"
                   >
                     Start your camera, hold a mudra, and press "Get AI Feedback" to receive guidance.
                   </motion.p>
@@ -300,7 +342,6 @@ export default function PracticeStudio() {
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     className="space-y-3"
-                    data-testid="feedback-analyzing"
                   >
                     <p className="text-sm text-muted-foreground">Analyzing your hand position...</p>
                     <Progress value={undefined} className="h-1.5 animate-pulse bg-muted [&>div]:bg-accent" />
@@ -324,7 +365,6 @@ export default function PracticeStudio() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
                     className="space-y-4"
-                    data-testid="feedback-ready"
                   >
                     {accuracyScore !== null && (
                       <div className="space-y-2">
@@ -332,23 +372,41 @@ export default function PracticeStudio() {
                           <span className="text-sm font-medium">Accuracy</span>
                           <span className="text-accent font-bold text-lg">{accuracyScore}%</span>
                         </div>
-                        <Progress
-                          value={accuracyScore}
-                          className="h-2 bg-muted [&>div]:bg-accent"
-                        />
+                        <Progress value={accuracyScore} className="h-2 bg-muted [&>div]:bg-accent" />
                       </div>
                     )}
                     <p className="text-sm text-foreground leading-relaxed">{feedbackText}</p>
-                    <Button
-                      data-testid="button-retry-feedback"
-                      size="sm"
-                      variant="outline"
-                      onClick={getAIFeedback}
-                      className="w-full"
-                    >
-                      <RefreshCw size={14} className="mr-2" />
-                      Analyze Again
-                    </Button>
+                    <div className="flex flex-col gap-2">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={getAIFeedback}
+                        className="w-full"
+                      >
+                        <RefreshCw size={14} className="mr-2" />
+                        Analyze Again
+                      </Button>
+                      {isAuthenticated && !sessionSaved && (
+                        <Button
+                          size="sm"
+                          onClick={handleSaveSession}
+                          disabled={saving}
+                          className="w-full bg-primary text-primary-foreground hover:bg-primary/90 gap-2"
+                        >
+                          <Save size={14} />
+                          {saving ? "Saving..." : "Save Session"}
+                        </Button>
+                      )}
+                      {sessionSaved && (
+                        <div className="flex items-center justify-center gap-2 text-green-600 text-sm font-medium">
+                          <CheckCircle2 size={16} />
+                          Session saved!
+                        </div>
+                      )}
+                      {!isAuthenticated && (
+                        <p className="text-xs text-muted-foreground text-center">Log in to save your session</p>
+                      )}
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
