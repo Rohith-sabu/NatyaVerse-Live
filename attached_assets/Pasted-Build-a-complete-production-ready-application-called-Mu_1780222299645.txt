@@ -1,0 +1,176 @@
+Build a complete production-ready application called “Mudra Mate – AI Classical Arts Assistant”.
+
+Goal:
+Help students learn Kathakali and Indian classical mudras using Artificial Intelligence, Computer Vision, Voice AI, and Personalized Feedback.
+
+Requirements:
+
+1. Real-Time Camera System
+
+* Open device camera.
+* Display live video feed.
+* Mobile-friendly design.
+* Smooth performance.
+
+2. Hand Tracking
+
+* Use MediaPipe Hands.
+* Detect 21 hand landmarks.
+* Draw a hand skeleton overlay.
+* Show landmark confidence scores.
+
+3. Mudra Recognition Engine
+    Recognize:
+
+* Pataka
+* Tripataka
+* Ardhapataka
+* Katakamukha
+* Mushti
+* Shikhara
+* Additional mudras should be easy to add later.
+
+4. Accuracy Scoring
+
+* Compare user hand landmarks with reference mudra models.
+* Calculate similarity score.
+* Show percentage accuracy.
+* Show confidence percentage.
+
+5. Intelligent Correction System
+    Provide detailed corrections:
+
+* Move thumb inward.
+* Raise ring finger.
+* Straighten index finger.
+* Relax little finger.
+* Adjust wrist angle.
+
+Highlight incorrect fingers visually.
+
+6. Voice AI Teacher
+
+* Voice input.
+* Speech-to-text.
+* Natural language understanding.
+* AI-generated answers.
+* Text-to-speech responses.
+* Interactive teacher mode.
+
+7. Image Upload Analysis
+
+* Allow users to upload hand gesture images.
+* Detect mudras from uploaded images.
+* Provide accuracy score.
+* Give correction feedback.
+
+8. Privacy Features
+
+* Process images locally whenever possible.
+* Do not share user images.
+* Do not store images unless user explicitly saves them.
+* Include privacy information page.
+
+9. Educational AI Features
+
+* Explain mudra meanings.
+* Explain cultural significance.
+* Explain Kathakali context.
+* Provide learning tips.
+* Provide practice exercises.
+
+10. AI Visual Learning Assistant
+    Generate:
+
+* Educational diagrams.
+* Hand position illustrations.
+* Finger placement guides.
+* Learning visualizations.
+* Step-by-step mudra tutorials.
+
+11. Student Dashboard
+    Include:
+
+* Daily practice streaks.
+* Accuracy history.
+* Progress charts.
+* Achievement badges.
+* Practice reminders.
+* Personalized recommendations.
+
+12. Accessibility
+
+* Voice navigation.
+* Large text mode.
+* High contrast mode.
+* Beginner mode.
+* Advanced mode.
+
+13. Performance
+
+* Mobile-first.
+* Responsive UI.
+* Fast camera processing.
+* Optimized for low-end devices.
+
+14. Modern UI Design
+    Color Palette:
+
+* Deep Maroon
+* Gold
+* Cream
+* Traditional Indian aesthetic
+
+Include:
+
+* Dashboard
+* Practice Screen
+* Mudra Library
+* AI Teacher
+* Profile Screen
+* Progress Screen
+
+15. Technology Stack
+    Frontend:
+
+* HTML
+* CSS
+* JavaScript
+
+AI:
+
+* MediaPipe
+* TensorFlow Lite
+
+Backend:
+
+* Python
+
+16. Architecture
+
+Camera
+→ Hand Detection
+→ Landmark Extraction
+→ Mudra Recognition
+→ Correction Engine
+→ Feedback Engine
+→ Student Dashboard
+
+17. Code Quality
+
+* Modular architecture.
+* Clean comments.
+* Error handling.
+* Scalable design.
+* Production-ready structure.
+
+18. Future Features
+
+* Multiple hand detection.
+* Offline mode.
+* Multi-language support.
+* Teacher dashboard.
+* Student ranking system.
+* Cloud synchronization.
+
+Create all necessary files, folders, components, models, APIs, UI screens, and application logic required for a complete working Mudra Mate application.
