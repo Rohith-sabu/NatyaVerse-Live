@@ -14,15 +14,20 @@ interface Message {
   timestamp: Date;
 }
 
+let _msgCounter = 0;
+function nextId() {
+  return `msg-${++_msgCounter}`;
+}
+
 const INITIAL_MESSAGES: Message[] = [
   {
-    id: "1",
+    id: nextId(),
     role: "teacher",
     text: "Namaste. I am Guru Ananda, your guide in the world of classical mudras and Kathakali. I am here to help you understand the deeper meanings behind each gesture, guide your practice, and answer your questions about Indian classical arts.",
     timestamp: new Date(),
   },
   {
-    id: "2",
+    id: nextId(),
     role: "teacher",
     text: "Remember — in Kathakali, the hands are the voice. Each mudra carries centuries of tradition. What would you like to learn today?",
     timestamp: new Date(),
@@ -83,8 +88,7 @@ function getResponse(userText: string): string {
       return response;
     }
   }
-  const randomIndex = Math.floor(Math.random() * teacherResponses.length);
-  return teacherResponses[randomIndex];
+  return teacherResponses[Math.floor(Math.random() * teacherResponses.length)];
 }
 
 function formatTime(date: Date) {
@@ -106,7 +110,7 @@ export default function TeacherChat() {
     if (!text || isTyping) return;
 
     const studentMsg: Message = {
-      id: Date.now().toString(),
+      id: nextId(),
       role: "student",
       text,
       timestamp: new Date(),
@@ -120,7 +124,7 @@ export default function TeacherChat() {
     setTimeout(() => {
       const responseText = getResponse(text);
       const teacherMsg: Message = {
-        id: (Date.now() + 1).toString(),
+        id: nextId(),
         role: "teacher",
         text: responseText,
         timestamp: new Date(),
@@ -138,15 +142,16 @@ export default function TeacherChat() {
   };
 
   return (
-    <div className="flex flex-col h-screen max-h-screen pb-0" style={{ height: "calc(100vh - 0px)" }}>
-      <div className="p-6 pb-4 flex-shrink-0">
+    // Use h-full so it fills the scrollable main container without creating a second viewport
+    <div className="flex flex-col h-full">
+      <div className="p-4 sm:p-6 pb-4 flex-shrink-0 border-b border-border">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-1">
-          <h1 className="text-3xl font-serif font-bold text-primary">Guru Ananda</h1>
-          <p className="text-muted-foreground">Your AI classical arts teacher — ask about mudras, technique, history, or practice guidance.</p>
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-primary">Guru Ananda</h1>
+          <p className="text-muted-foreground text-sm">Your AI classical arts teacher — ask about mudras, technique, history, or practice guidance.</p>
         </motion.div>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-6 space-y-4 pb-4">
+      <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-4 min-h-0">
         <AnimatePresence initial={false}>
           {messages.map((msg) => (
             <motion.div
@@ -228,7 +233,7 @@ export default function TeacherChat() {
         <div ref={bottomRef} />
       </div>
 
-      <div className="px-6 py-4 flex-shrink-0 border-t border-border bg-background">
+      <div className="px-4 sm:px-6 py-4 flex-shrink-0 border-t border-border bg-background">
         <div className="flex gap-3 items-end max-w-3xl mx-auto">
           <Textarea
             data-testid="input-message"

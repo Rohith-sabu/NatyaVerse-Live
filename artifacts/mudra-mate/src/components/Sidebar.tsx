@@ -1,18 +1,32 @@
 import { Link, useLocation } from "wouter";
 import { Home, Camera, Library, MessageCircle, Trophy, User, Flame } from "lucide-react";
 import { useAuth } from "@workspace/replit-auth-web";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { fetchStats } from "@/lib/api";
 
-export function Sidebar() {
+interface SidebarProps {
+  onNavigate?: () => void;
+}
+
+export function Sidebar({ onNavigate }: SidebarProps) {
   const [location] = useLocation();
   const { isAuthenticated, user, login } = useAuth();
   const [streak, setStreak] = useState<number | null>(null);
+  // Track the last auth state we fetched for to avoid redundant calls
+  const fetchedForRef = useRef<boolean | null>(null);
 
   useEffect(() => {
-    if (isAuthenticated) {
-      fetchStats().then((s) => { if (s) setStreak(s.currentStreak); });
+    if (!isAuthenticated) {
+      setStreak(null);
+      fetchedForRef.current = false;
+      return;
     }
+    // Skip if already fetched for this auth session (cache handles TTL)
+    if (fetchedForRef.current === true) return;
+    fetchedForRef.current = true;
+    fetchStats().then((s) => {
+      if (s) setStreak(s.currentStreak);
+    });
   }, [isAuthenticated]);
 
   const links = [
@@ -38,7 +52,7 @@ export function Sidebar() {
         {links.map((link) => {
           const isActive = location === link.href;
           return (
-            <Link key={link.href} href={link.href}>
+            <Link key={link.href} href={link.href} onClick={onNavigate}>
               <div
                 className={`flex items-center gap-3 px-4 py-3 rounded-md transition-colors cursor-pointer ${
                   isActive
@@ -56,7 +70,7 @@ export function Sidebar() {
 
       <div className="p-4 border-t border-border space-y-3">
         {isAuthenticated ? (
-          <Link href="/profile">
+          <Link href="/profile" onClick={onNavigate}>
             <div className={`flex items-center gap-3 px-4 py-3 rounded-md cursor-pointer transition-colors ${
               location === "/profile" ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}>
@@ -70,7 +84,7 @@ export function Sidebar() {
           </Link>
         ) : (
           <button
-            onClick={login}
+            onClick={() => { login(); onNavigate?.(); }}
             className="w-full flex items-center gap-3 px-4 py-3 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
           >
             <User size={18} />

@@ -5,23 +5,62 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Progress } from "@/components/ui/progress";
 import { motion, AnimatePresence } from "framer-motion";
-import { Camera, CameraOff, Download, RefreshCw, Sparkles, Clock, Hand, Volume2, VolumeX, Save, CheckCircle2 } from "lucide-react";
+import { Camera, CameraOff, Download, RefreshCw, Sparkles, Clock, Hand, Volume2, VolumeX, Save, CheckCircle2, AlertCircle } from "lucide-react";
 import { mudras, mudraFeedback } from "@/lib/data";
 import { speak, stop as stopVoice, isSupported as voiceSupported, mudraVoiceIntros } from "@/lib/voice";
 import { saveSession } from "@/lib/api";
 import { useAuth } from "@workspace/replit-auth-web";
+import { useSearch } from "wouter";
 
 type FeedbackState = "idle" | "analyzing" | "ready";
 
+type CameraErrorKind = "permission" | "notfound" | "busy" | "unknown";
+
+function describeCameraError(err: unknown): { kind: CameraErrorKind; message: string } {
+  const name = err instanceof DOMException ? err.name : "";
+  if (name === "NotAllowedError" || name === "PermissionDeniedError") {
+    return {
+      kind: "permission",
+      message: "Camera permission was denied. Please allow camera access in your browser settings and reload the page.",
+    };
+  }
+  if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+    return {
+      kind: "notfound",
+      message: "No camera was found on this device. Please connect a camera and try again.",
+    };
+  }
+  if (name === "NotReadableError" || name === "TrackStartError") {
+    return {
+      kind: "busy",
+      message: "Your camera is in use by another application. Close other apps using the camera and try again.",
+    };
+  }
+  return {
+    kind: "unknown",
+    message: "Unable to access the camera. Please check your browser settings and try again.",
+  };
+}
+
 export default function PracticeStudio() {
   const { isAuthenticated } = useAuth();
+  const search = useSearch();
+  const params = new URLSearchParams(search);
+  const mudraFromUrl = params.get("mudra");
+
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const feedbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const initialMudraId =
+    mudraFromUrl && mudras.some((m) => m.id === mudraFromUrl)
+      ? mudraFromUrl
+      : "pataka";
 
   const [cameraActive, setCameraActive] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
-  const [selectedMudraId, setSelectedMudraId] = useState("pataka");
+  const [selectedMudraId, setSelectedMudraId] = useState(initialMudraId);
   const [feedbackState, setFeedbackState] = useState<FeedbackState>("idle");
   const [feedbackText, setFeedbackText] = useState("");
   const [sessionSeconds, setSessionSeconds] = useState(0);
@@ -30,8 +69,9 @@ export default function PracticeStudio() {
   const [voiceEnabled, setVoiceEnabled] = useState(voiceSupported());
   const [sessionSaved, setSessionSaved] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
-  const selectedMudra = mudras.find((m) => m.id === selectedMudraId)!;
+  const selectedMudra = mudras.find((m) => m.id === selectedMudraId) ?? mudras[0];
 
   const startCamera = useCallback(async () => {
     setCameraError(null);
@@ -46,17 +86,23 @@ export default function PracticeStudio() {
       }
       setCameraActive(true);
       setSessionSaved(false);
+      setSaveError(null);
       if (voiceEnabled) {
         const intro = mudraVoiceIntros[selectedMudraId] ?? mudraVoiceIntros["default"];
         setTimeout(() => speak(intro), 500);
       }
-    } catch {
-      setCameraError("Camera permission denied. Please allow camera access in your browser settings and try again.");
+    } catch (err) {
+      const { message } = describeCameraError(err);
+      setCameraError(message);
     }
   }, [voiceEnabled, selectedMudraId]);
 
   const stopCamera = useCallback(() => {
     stopVoice();
+    if (feedbackTimerRef.current) {
+      clearTimeout(feedbackTimerRef.current);
+      feedbackTimerRef.current = null;
+    }
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((t) => t.stop());
       streamRef.current = null;
@@ -68,11 +114,14 @@ export default function PracticeStudio() {
     setFeedbackText("");
     setAccuracyScore(null);
     setSessionSaved(false);
+    setSaveError(null);
   }, []);
 
+  // Cleanup on unmount
   useEffect(() => {
     return () => {
       stopVoice();
+      if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
       if (streamRef.current) streamRef.current.getTracks().forEach((t) => t.stop());
     };
   }, []);
@@ -89,25 +138,29 @@ export default function PracticeStudio() {
     return `${m}:${sec.toString().padStart(2, "0")}`;
   };
 
-  const getAIFeedback = () => {
+  const getAIFeedback = useCallback(() => {
+    if (feedbackTimerRef.current) clearTimeout(feedbackTimerRef.current);
     setFeedbackState("analyzing");
     setFeedbackText("");
     setAccuracyScore(null);
     setSessionSaved(false);
+    setSaveError(null);
     const score = Math.floor(Math.random() * 25) + 72;
-    setTimeout(() => {
+    feedbackTimerRef.current = setTimeout(() => {
+      feedbackTimerRef.current = null;
       const text = mudraFeedback[selectedMudraId] ?? mudraFeedback["default"];
       setFeedbackText(text);
       setAccuracyScore(score);
       setFeedbackState("ready");
       if (voiceEnabled) speak(text);
     }, 2000);
-  };
+  }, [selectedMudraId, voiceEnabled]);
 
   const handleSaveSession = async () => {
     if (accuracyScore === null || !isAuthenticated) return;
     setSaving(true);
-    await saveSession({
+    setSaveError(null);
+    const result = await saveSession({
       mudraId: selectedMudraId,
       mudraName: selectedMudra.name,
       durationSeconds: sessionSeconds,
@@ -115,7 +168,11 @@ export default function PracticeStudio() {
       notes: feedbackText,
     });
     setSaving(false);
-    setSessionSaved(true);
+    if (result) {
+      setSessionSaved(true);
+    } else {
+      setSaveError("Failed to save session. Please check your connection and try again.");
+    }
   };
 
   const captureFrame = () => {
@@ -139,10 +196,10 @@ export default function PracticeStudio() {
   };
 
   return (
-    <div className="p-6 max-w-6xl mx-auto space-y-6 pb-20">
+    <div className="p-4 sm:p-6 max-w-6xl mx-auto space-y-6 pb-20">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-1">
-        <h1 className="text-3xl font-serif font-bold text-primary">Practice Studio</h1>
-        <p className="text-muted-foreground">Position your hand clearly in the camera frame and hold your mudra steady.</p>
+        <h1 className="text-2xl sm:text-3xl font-serif font-bold text-primary">Practice Studio</h1>
+        <p className="text-muted-foreground text-sm sm:text-base">Position your hand clearly in the camera frame and hold your mudra steady.</p>
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -152,9 +209,7 @@ export default function PracticeStudio() {
           transition={{ delay: 0.1 }}
           className="lg:col-span-2 space-y-4"
         >
-          <div
-            className="relative w-full aspect-video bg-foreground/5 rounded-xl overflow-hidden border border-border shadow-md"
-          >
+          <div className="relative w-full aspect-video bg-foreground/5 rounded-xl overflow-hidden border border-border shadow-md">
             <video
               ref={videoRef}
               autoPlay
@@ -177,7 +232,7 @@ export default function PracticeStudio() {
             {cameraError && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-muted/60 p-6 text-center">
                 <CameraOff size={40} className="text-destructive" />
-                <p className="text-destructive font-semibold">Camera Access Required</p>
+                <p className="text-destructive font-semibold">Camera Unavailable</p>
                 <p className="text-muted-foreground text-sm max-w-xs">{cameraError}</p>
                 <Button onClick={startCamera} variant="outline">
                   <RefreshCw size={16} className="mr-2" />
@@ -192,7 +247,7 @@ export default function PracticeStudio() {
                   <Clock size={14} />
                   <span>{formatTime(sessionSeconds)}</span>
                 </div>
-                <div className="absolute top-3 right-3 flex items-center gap-2">
+                <div className="absolute top-3 right-3">
                   <Badge className="bg-accent text-accent-foreground font-medium">
                     {selectedMudra.name}
                   </Badge>
@@ -217,8 +272,8 @@ export default function PracticeStudio() {
 
           <canvas ref={canvasRef} className="hidden" />
 
-          <div className="flex flex-wrap items-center gap-4">
-            <div className="flex-1 min-w-48">
+          <div className="flex flex-wrap items-end gap-4">
+            <div className="flex-1 min-w-40">
               <label className="text-sm font-medium text-muted-foreground mb-1 block">Select Mudra</label>
               <Select
                 value={selectedMudraId}
@@ -228,6 +283,7 @@ export default function PracticeStudio() {
                   setFeedbackText("");
                   setAccuracyScore(null);
                   setSessionSaved(false);
+                  setSaveError(null);
                 }}
               >
                 <SelectTrigger className="bg-card">
@@ -242,7 +298,7 @@ export default function PracticeStudio() {
                 </SelectContent>
               </Select>
             </div>
-            <div className="pt-5 flex items-center gap-2">
+            <div className="flex items-center gap-2">
               <Button
                 onClick={getAIFeedback}
                 disabled={!cameraActive || feedbackState === "analyzing"}
@@ -344,7 +400,7 @@ export default function PracticeStudio() {
                     className="space-y-3"
                   >
                     <p className="text-sm text-muted-foreground">Analyzing your hand position...</p>
-                    <Progress value={undefined} className="h-1.5 animate-pulse bg-muted [&>div]:bg-accent" />
+                    <Progress value={0} className="h-1.5 animate-pulse bg-muted [&>div]:bg-accent" />
                     <div className="space-y-2 pt-2">
                       {["Detecting hand landmarks", "Measuring finger alignment", "Comparing to reference model"].map(
                         (step, i) => (
@@ -396,6 +452,12 @@ export default function PracticeStudio() {
                           <Save size={14} />
                           {saving ? "Saving..." : "Save Session"}
                         </Button>
+                      )}
+                      {saveError && (
+                        <div className="flex items-start gap-2 text-destructive text-xs">
+                          <AlertCircle size={14} className="mt-0.5 flex-shrink-0" />
+                          <span>{saveError}</span>
+                        </div>
                       )}
                       {sessionSaved && (
                         <div className="flex items-center justify-center gap-2 text-green-600 text-sm font-medium">

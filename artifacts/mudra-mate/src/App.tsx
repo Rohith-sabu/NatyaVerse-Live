@@ -1,3 +1,4 @@
+import { useState, useCallback } from "react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -9,22 +10,63 @@ import MudraLibrary from "@/pages/MudraLibrary";
 import TeacherChat from "@/pages/TeacherChat";
 import Achievements from "@/pages/Achievements";
 import Profile from "@/pages/Profile";
+import { Menu, X } from "lucide-react";
 
 function Router() {
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const closeSidebar = useCallback(() => setMobileSidebarOpen(false), []);
+
   return (
     <div className="flex h-screen w-full bg-background overflow-hidden">
-      <Sidebar />
-      <main className="flex-1 overflow-y-auto">
-        <Switch>
-          <Route path="/" component={Dashboard} />
-          <Route path="/practice" component={PracticeStudio} />
-          <Route path="/library" component={MudraLibrary} />
-          <Route path="/teacher" component={TeacherChat} />
-          <Route path="/achievements" component={Achievements} />
-          <Route path="/profile" component={Profile} />
-          <Route component={NotFound} />
-        </Switch>
-      </main>
+      {/* Mobile sidebar overlay */}
+      {mobileSidebarOpen && (
+        <div
+          className="fixed inset-0 z-30 bg-black/40 md:hidden"
+          onClick={closeSidebar}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Sidebar — always visible on md+, drawer on mobile */}
+      <div
+        className={`
+          fixed inset-y-0 left-0 z-40 md:static md:z-auto md:block
+          transform transition-transform duration-200
+          ${mobileSidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}
+        `}
+      >
+        <Sidebar onNavigate={closeSidebar} />
+      </div>
+
+      {/* Main content */}
+      <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
+        {/* Mobile top bar */}
+        <div className="md:hidden flex items-center gap-3 px-4 py-3 border-b border-border bg-card flex-shrink-0">
+          <button
+            onClick={() => setMobileSidebarOpen((v) => !v)}
+            className="p-1.5 rounded-md hover:bg-muted transition-colors"
+            aria-label="Open menu"
+          >
+            {mobileSidebarOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+          <div className="flex items-center gap-2">
+            <span className="text-lg">🙏</span>
+            <span className="font-serif font-bold text-foreground">Mudra Mate</span>
+          </div>
+        </div>
+
+        <main className="flex-1 overflow-y-auto">
+          <Switch>
+            <Route path="/" component={Dashboard} />
+            <Route path="/practice" component={PracticeStudio} />
+            <Route path="/library" component={MudraLibrary} />
+            <Route path="/teacher" component={TeacherChat} />
+            <Route path="/achievements" component={Achievements} />
+            <Route path="/profile" component={Profile} />
+            <Route component={NotFound} />
+          </Switch>
+        </main>
+      </div>
     </div>
   );
 }
