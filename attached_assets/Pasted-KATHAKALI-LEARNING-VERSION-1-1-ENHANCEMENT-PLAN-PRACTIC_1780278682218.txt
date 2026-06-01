@@ -1,0 +1,165 @@
+KATHAKALI LEARNING – VERSION 1.1 ENHANCEMENT PLAN
+
+PRACTICE HISTORY SYSTEM
+
+Create a complete practice history tracking system.
+
+Features:
+
+* Store every practice session
+* Store mudra accuracy scores
+* Store completed stories
+* Store completed songs
+* Store quiz results
+* Store assessment results
+* Store daily learning time
+
+For each session store:
+
+* Date
+* Time
+* Story practiced
+* Mudra practiced
+* Accuracy score
+* Duration
+* Completion status
+
+⸻
+
+SESSION HISTORY EXPORT
+
+Allow users to export their learning history.
+
+Supported Formats:
+
+* CSV
+* PDF
+* Excel (future)
+
+Export Data:
+
+* User profile
+* Learning progress
+* Quiz scores
+* Mudra accuracy
+* Practice streaks
+* Certificate history
+
+Button:
+
+“Download Learning Report”
+
+Location:
+
+Profile Page
+
+⸻
+
+ADVANCED STREAK SYSTEM
+
+Track:
+
+* Daily streak
+* Weekly streak
+* Monthly streak
+* Longest streak
+
+Achievements:
+
+* 7 Day Learner
+* 30 Day Learner
+* 100 Day Learner
+* Mudra Master
+* Story Explorer
+* Sopanam Scholar
+
+⸻
+
+IOS COMPATIBILITY SYSTEM
+
+Special support for:
+
+* iPhone
+* iPad
+* Safari Browser
+
+Requirements:
+
+* Voice playback only after user tap
+* Camera permission handling
+* Microphone permission handling
+* Touch-friendly UI
+* Large buttons
+* Responsive layouts
+
+⸻
+
+VOICE LEARNING ENHANCEMENT
+
+Features:
+
+* Hear Instructions
+* Repeat Instructions
+* Slow Pronunciation Mode
+* Voice-controlled navigation
+* Story narration
+* Song pronunciation training
+
+Supported Languages:
+
+* Malayalam
+* English
+* Hindi
+* Tamil
+* Remaining Indian languages
+
+⸻
+
+LEARNING ANALYTICS DASHBOARD
+
+Show:
+
+* Total Learning Hours
+* Total Stories Completed
+* Total Mudras Mastered
+* Total Songs Learned
+* Average Accuracy
+* Assessment Scores
+* Certificates Earned
+
+Charts:
+
+* Weekly Progress
+* Monthly Progress
+* Accuracy Trends
+* Learning Time Distribution
+
+⸻
+
+PROFILE PAGE
+
+Display:
+
+* User Photo
+* Name
+* Category
+* Progress Summary
+* Certificates
+* Achievements
+* Practice History
+* Export Data Button
+
+⸻
+
+VERSION 1.1 GOAL
+
+After Version 1 MVP is complete, add:
+
+1. Practice History Tracking
+2. CSV Export
+3. Advanced Streak System
+4. iPad/iPhone Optimization
+5. Voice Learning Improvements
+6. Learning Analytics Dashboard
+
+This version focuses on improving learning experience, reporting, and iOS compatibility while keeping the app stable and lightweight.
