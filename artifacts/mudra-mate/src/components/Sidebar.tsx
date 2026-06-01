@@ -28,7 +28,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
   }, [isAuthenticated]);
 
   const links = [
-    { href: "/", label: "Story Library", icon: BookOpen },
+    { href: "/", label: "Library", icon: BookOpen },
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { href: "/practice", label: "Practice Studio", icon: Camera },
     { href: "/library", label: "Mudra Library", icon: Library },
