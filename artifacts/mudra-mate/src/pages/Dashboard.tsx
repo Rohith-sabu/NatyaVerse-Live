@@ -28,7 +28,7 @@ export default function Dashboard() {
         animate={{ opacity: 1, y: 0 }}
         className="space-y-2"
       >
-        <h1 className="text-4xl font-serif font-bold text-primary">Mudra Mate</h1>
+        <h1 className="text-4xl font-serif font-bold text-primary">Kathakali Learning</h1>
         <p className="text-muted-foreground text-lg">Classical Kathakali Hand Gesture Practice</p>
       </motion.div>
 

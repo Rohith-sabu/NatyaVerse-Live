@@ -1,0 +1,216 @@
+==================================================
+
+EXPANDED KATHAKALI STORY & SOPANAM DATABASE
+
+The Kathakali Learning platform shall include an expandable Kathakali Story Library supporting 100+ works.
+
+Version 1 should begin with the following major Kathakali works:
+
+1. Santhanagopalam
+2. Uttaraswayamvaram
+3. Poothanamoksham
+4. Kalyanasougandhikam
+5. Nalacharitham Day 1
+6. Nalacharitham Day 2
+7. Nalacharitham Day 3
+8. Nalacharitham Day 4
+9. Kiratham
+10. Dakshayagam
+11. Keechakavadham
+12. Duryodhanavadham
+13. Narakasuravadham
+14. Prahlada Charitham
+15. Kuchelavritham
+16. Hanumad Vijayam
+17. Seetha Swayamvaram
+18. Kamsavadham
+19. Krishna Leela
+20. Rugmangada Charitham
+21. Bali Vijayam
+22. Subhadraharanam
+23. Kalakeyavadham
+24. Lavanasuravadham
+25. Banayudham
+26. Narakasura Vijayam
+27. Ravana Vijayam
+28. Bakavadham
+29. Jarasandhavadham
+30. Amba Charitham
+31. Dronavadham
+32. Karnasapadham
+33. Kalyanamandapam (future)
+34. Balivadham (future)
+35. Rukmini Swayamvaram (future)
+
+==================================================
+
+STORY DATABASE REQUIREMENT
+
+Every story page must include:
+
+* Story Summary
+* Historical Background
+* Main Characters
+* Supporting Characters
+* Character Relationships
+* Important Scenes
+* Mudras Used
+* Sopanam Songs Associated
+* Learning Resources
+* Quiz Resources
+* Practice Resources
+
+==================================================
+
+CHARACTER COVERAGE
+
+Examples of major characters supported:
+
+* Krishna
+* Radha
+* Arjuna
+* Bhima
+* Yudhishthira
+* Nakula
+* Sahadeva
+* Draupadi
+* Hanuman
+* Ravana
+* Rama
+* Lakshmana
+* Sita
+* Bharata
+* Shatrughna
+* Narada
+* Devaki
+* Vasudeva
+* Kamsa
+* Prahlada
+* Hiranyakashipu
+* Keechaka
+* Duryodhana
+* Karna
+* Bhishma
+* Drona
+* Subhadra
+* Balarama
+* Rukmini
+* Bana
+* Narakasura
+
+Architecture must support thousands of characters.
+
+==================================================
+
+SOPANAM SONG DATABASE
+
+For each Kathakali work, store:
+
+* Song Title
+* Scene Association
+* Meaning
+* Transliteration
+* Pronunciation Guide
+* Learning Notes
+* Audio References
+* Practice Exercises
+
+Examples of associated Sopanam content categories:
+
+Santhanagopalam
+
+* Opening Invocation
+* Krishna-related Sopanam Sequences
+* Devotional Scene Songs
+
+Poothanamoksham
+
+* Putana Entry Songs
+* Krishna Childhood Songs
+* Liberation Scene Songs
+
+Kalyanasougandhikam
+
+* Bhima Journey Songs
+* Hanuman Encounter Songs
+* Forest Scene Songs
+
+Nalacharitham
+
+* Nala Introduction Songs
+* Damayanthi Songs
+* Separation Songs
+* Reunion Songs
+
+Prahlada Charitham
+
+* Bhakti Songs
+* Narasimha Scene Songs
+* Prahlada Devotional Songs
+
+Hanumad Vijayam
+
+* Hanuman Entry Songs
+* Heroic Sequences
+* Devotional Sequences
+
+Seetha Swayamvaram
+
+* Mithila Court Songs
+* Bow-Lifting Scene Songs
+* Marriage Celebration Songs
+
+Kamsavadham
+
+* Krishna Heroic Songs
+* Arena Scene Songs
+* Victory Songs
+
+==================================================
+
+SONG LEARNING MODE
+
+For every song provide:
+
+* Title
+* Context
+* Meaning
+* Pronunciation Practice
+* Slow Learning Mode
+* Audio Learning Mode
+* Repeat Practice
+* Quiz Mode
+
+Where legally permitted:
+
+* Reference recordings by traditional Kathakali singers
+* Artist information
+* Performance information
+
+Do not include copyrighted recordings without permission.
+
+==================================================
+
+KNOWLEDGE CONNECTION SYSTEM
+
+When a user opens any story:
+
+Story
+↓
+Characters
+↓
+Character Relationships
+↓
+Mudras
+↓
+Sopanam Songs
+↓
+Practice
+↓
+Quiz
+↓
+Certificate
+
+Everything should be interconnected so learners can move seamlessly between stories, characters, mudras, songs, and assessments.
+
+==================================================

@@ -4,6 +4,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import { Sidebar } from "@/components/Sidebar";
+import StoryLibrary from "@/pages/StoryLibrary";
+import StoryDetail from "@/pages/StoryDetail";
 import Dashboard from "@/pages/Dashboard";
 import PracticeStudio from "@/pages/PracticeStudio";
 import MudraLibrary from "@/pages/MudraLibrary";
@@ -50,14 +52,16 @@ function Router() {
             {mobileSidebarOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
           <div className="flex items-center gap-2">
-            <span className="text-lg">🙏</span>
-            <span className="font-serif font-bold text-foreground">Mudra Mate</span>
+            <span className="text-lg">🎭</span>
+            <span className="font-serif font-bold text-foreground">Kathakali Learning</span>
           </div>
         </div>
 
         <main className="flex-1 overflow-y-auto">
           <Switch>
-            <Route path="/" component={Dashboard} />
+            <Route path="/" component={StoryLibrary} />
+            <Route path="/stories/:id" component={StoryDetail} />
+            <Route path="/dashboard" component={Dashboard} />
             <Route path="/practice" component={PracticeStudio} />
             <Route path="/library" component={MudraLibrary} />
             <Route path="/teacher" component={TeacherChat} />
