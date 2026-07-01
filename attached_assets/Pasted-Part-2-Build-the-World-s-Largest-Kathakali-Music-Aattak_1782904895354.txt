@@ -1,0 +1,176 @@
+Part 2 – Build the World’s Largest Kathakali Music & Aattakatha Library
+
+Expand the existing Kathakali Learning AI project by adding a new module called Kathakali Digital Music Library.
+
+This module should become the most comprehensive digital archive of Kathakali music and Aattakathas.
+
+Aattakatha Library
+
+Create a structured library containing 100+ Kathakali Aattakathas.
+
+Each Aattakatha should have its own dedicated page with:
+
+* Title
+* Alternative spellings
+* Author
+* Story summary
+* Source (Ramayana, Mahabharata, Bhagavatam, Puranas, etc.)
+* Main characters
+* Character makeup types (Pacha, Kathi, Kari, Minukku, Thadi, etc.)
+* Performance duration
+* Difficulty level
+* Recommended learning order
+* Scene-by-scene breakdown
+* Performance notes
+* Guru notes
+* Historical background
+* Search tags
+* Related Aattakathas
+
+⸻
+
+Sopanam Music Library
+
+Create a dedicated Sopanam Music section containing 100+ traditional Sopanam songs.
+
+For every song include:
+
+* Song title
+* Alternative title
+* Composer (if known)
+* Language
+* Raga
+* Tala
+* Meaning
+* Lyrics section
+* Audio player support
+* Slow practice mode
+* Normal playback
+* Loop mode
+* Favourite button
+* Download option (future ready)
+* Difficulty level
+* Learning notes
+
+⸻
+
+Kathakali Song Database
+
+For every Aattakatha, create a complete Song Database.
+
+Display every song used in that Aattakatha.
+
+Example:
+
+Kuchelavritham
+→ Songs
+→ Slokams
+→ Ashtapadis
+→ Padams
+→ Musical sequences
+
+Each song page should contain:
+
+* Song title
+* Opening line
+* Full title
+* Scene where it appears
+* Character performing
+* Meaning
+* Context in the story
+* Raga
+* Tala
+* Musical style
+* Performance notes
+* Guru explanations
+* Practice audio
+* Translation
+* Vocabulary
+* Pronunciation guide
+* Bookmark option
+
+⸻
+
+Smart Linking
+
+Every song should automatically link to:
+
+* Related Aattakathas
+* Characters
+* Stories
+* Mudras used
+* Expressions used
+* Dance sequences
+* Costumes
+* AI explanations
+
+⸻
+
+Powerful Search
+
+Allow users to search by:
+
+* Song title
+* Opening line
+* Story name
+* Character
+* Raga
+* Tala
+* Composer
+* Scene
+* Performance type
+* Difficulty level
+
+⸻
+
+Filters
+
+Provide filters for:
+
+* Beginner
+* Intermediate
+* Advanced
+* Ramayana
+* Mahabharata
+* Bhagavatam
+* Krishna stories
+* Shiva stories
+* Devi stories
+* Popular performances
+* Rare performances
+
+⸻
+
+Learning Features
+
+For every song provide:
+
+* Listen
+* Read lyrics
+* Learn meaning
+* Practice pronunciation
+* Learn raga
+* Learn tala
+* AI explanation
+* Quiz
+* Progress tracking
+* Bookmark
+* Notes
+
+⸻
+
+Future Database Design
+
+Design the database so it can eventually support:
+
+* 500+ Aattakathas
+* 2,000+ Kathakali songs
+* 5,000+ lyrics
+* Multiple versions of the same song from different Kathakali traditions
+* Audio recordings
+* Video demonstrations
+* Guru commentaries
+* Digital manuscripts
+* Research references
+
+Do not hardcode incomplete or unverified song lists. Design the system so authenticated Kathakali content can be added and updated easily while maintaining a professional, searchable digital archive.
