@@ -1,0 +1,25 @@
+Expand my existing Kathakali Learning AI project by creating a new flagship feature called Kathakali Metaverse & Hyper-Realistic AI Learning Experience.
+
+This module should become the most advanced digital Kathakali experience ever created. The application should feel like a AAA-quality educational platform with cinematic visuals, realistic animations, intelligent AI, and immersive 3D environments.
+
+Create a fully interactive 3D Digital Gurukulam inspired by traditional Kerala architecture. Instead of navigating through ordinary menus, users should move through beautifully designed learning spaces such as the Story Hall, Mudra Hall, Music Hall, Makeup Hall, Costume Hall, Performance Theatre, Research Library, Museum, Meditation Courtyard, and Assessment Hall. Every object should be interactive, and every hall should contain immersive educational experiences.
+
+Develop a Hyper-Realistic 3D AI Guru with natural facial expressions, realistic lip synchronization, expressive hand gestures, eye contact, and smooth body language. The AI Guru should welcome learners, answer questions, explain stories, teach mudras, demonstrate movements, and provide personalized guidance throughout the learning journey.
+
+Create real-time 3D motion capture practice using the device camera. Display the learner beside a 3D reference performer and compare mudras, eye movements, facial expressions, posture, rhythm, and timing in real time. Highlight incorrect movements visually and provide immediate corrective suggestions.
+
+Build a Photorealistic Character Studio where users can explore every Kathakali character as a detailed 3D model. Allow rotation, zooming, exploded views of costumes, ornaments, facial makeup, headgear, and accessories. Tapping any element should reveal its name, cultural significance, history, and performance role.
+
+Develop a Cinematic Story Engine that transforms every Aattakatha into an interactive educational experience. The AI should present the story scene by scene using cinematic camera movements, realistic lighting, animated characters, synchronized narration, subtitles, music, and educational pauses where the AI Guru explains important concepts.
+
+Create a 3D Performance Theatre with authentic stage design, temple-inspired architecture, audience seating, lighting systems, curtain animations, backstage preparation, and synchronized music. Students should be able to rehearse complete performances while the AI evaluates every aspect of their presentation.
+
+Design an AI Cultural Museum where users can freely explore digital galleries containing interactive sculptures, rare photographs, historical documents, costumes, instruments, manuscripts, paintings, and educational exhibits. Every exhibit should include narrated explanations, 3D viewing, and searchable metadata.
+
+Develop an AI Knowledge Universe that visually connects Aattakathas, characters, mudras, rasas, ragas, talas, songs, costumes, artists, instruments, and historical events in an interactive 3D knowledge graph. Selecting any item should reveal its relationships and recommend additional lessons.
+
+Introduce an AI Festival Experience where users can virtually attend traditional Kathakali festivals through immersive 3D environments. Include realistic ambience, ceremonial elements, cultural explanations, and educational guidance while ensuring that all representations remain respectful and culturally authentic.
+
+Optimize the entire module using modern 3D technologies, efficient rendering, adaptive graphics quality, smooth animations, responsive controls, offline caching where appropriate, and scalable architecture. The system should support future technologies such as augmented reality, virtual reality, mixed reality, wearable devices, and advanced AI capabilities without requiring major architectural changes.
+
+The final experience should feel like a premium digital cultural academy that combines immersive technology with authentic Kathakali education, making learners feel as though they are studying inside a living Gurukulam while preserving the traditions and dignity of this classical art form.

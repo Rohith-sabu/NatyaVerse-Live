@@ -1,0 +1,25 @@
+Expand my existing Kathakali Learning AI project by building a new enterprise-level module called Kathakali Cultural Operating System (KCOS).
+
+The objective is to transform the application into a complete digital platform capable of supporting learners, teachers, educational institutions, cultural organizations, researchers, event organizers, and digital archives while preserving the authenticity of Kathakali.
+
+Create a multi-role platform with dedicated workspaces for Students, Teachers, Administrators, Researchers, Institutions, and Content Editors. Each workspace should have tools appropriate to its role while maintaining secure permissions and privacy.
+
+Develop an Institution Management Center where authorized institutions can create digital classrooms, manage courses, enroll students, schedule classes, publish announcements, organize workshops, monitor progress, issue certificates, and review assessments.
+
+Create an Event & Festival Management System that allows authorized organizers to publish Kathakali festivals, workshops, seminars, competitions, lecture demonstrations, and educational events. Include registration, schedules, reminders, participation tracking, and digital certificates.
+
+Build a Content Verification Workflow so that new educational content, research material, recordings, and study resources can be reviewed and approved before becoming available to learners. Maintain version history, contributor information, and source references.
+
+Develop a Digital Archive Manager for preserving educational resources. Organize manuscripts, photographs, costumes, instruments, recordings, lesson plans, and reference materials with searchable metadata, categories, and long-term preservation support.
+
+Create a Learning Analytics Center that provides dashboards showing enrollment, lesson completion, assessment trends, practice statistics, language preferences, and engagement metrics. Present information through interactive charts while protecting user privacy.
+
+Implement a Smart Recommendation System that suggests new courses, workshops, events, and learning resources based on each learner’s interests and progress.
+
+Build a Notification & Communication Center supporting announcements, reminders, assignment notifications, event updates, and teacher-to-student communication with appropriate moderation tools.
+
+Ensure the platform is engineered with modular architecture, secure authentication, scalable cloud synchronization, responsive design, accessibility features, multilingual localization, reliable media handling, efficient search, comprehensive backup mechanisms, and maintainable code.
+
+Design the system so that new learning modules, additional institutions, cultural archives, educational partnerships, AI capabilities, and future technologies can be integrated without requiring major architectural changes.
+
+The completed platform should function as a comprehensive digital ecosystem for preserving, teaching, researching, and sharing Kathakali while remaining accurate, reliable, scalable, and respectful of its cultural heritage.

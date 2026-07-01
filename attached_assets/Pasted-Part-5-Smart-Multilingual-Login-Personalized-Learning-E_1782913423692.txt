@@ -1,0 +1,115 @@
+Part 5 – Smart Multilingual Login & Personalized Learning
+
+Expand the existing Kathakali Learning AI project by adding a Smart User Registration and Multilingual System.
+
+1. User Registration
+
+When a user opens the application for the first time, display a beautiful welcome screen followed by a registration page.
+
+Collect the following information:
+
+* Full Name
+* Place
+* Date of Birth
+* Preferred Language
+
+The application should allow users to edit these details later from the Profile section.
+
+⸻
+
+2. Supported Languages
+
+Provide the following language options:
+
+* Malayalam
+* English
+* Hindi
+* Tamil
+* Telugu
+* Kannada
+* Sanskrit
+* Japanese
+* Chinese
+* French
+* German
+* Italian
+* Spanish
+* Dutch
+* Russian
+* Swedish
+* Filipino
+
+Design the language system so additional languages can be added in future updates.
+
+⸻
+
+3. Complete Application Translation
+
+After the user selects a language, the entire application should automatically appear in that language, including:
+
+* Home page
+* Dashboard
+* Menus
+* Buttons
+* AI Guru interface
+* Lessons
+* Stories
+* Mudra explanations
+* Music section
+* Quizzes
+* Assessments
+* Notifications
+* Settings
+* Search
+* Profile
+* AI conversations
+* Certificates
+
+The user should be able to change the language at any time from Settings, and the entire interface should update instantly.
+
+⸻
+
+4. Traditional Term Transliteration
+
+Kathakali contains many traditional Sanskrit and Malayalam words that should retain their authentic pronunciation.
+
+Examples include:
+
+* Mudras
+* Aattakathas
+* Padams
+* Slokams
+* Character names
+* Ragas
+* Talas
+* Sanskrit verses
+* Malayalam technical terms
+
+Display these terms using the script of the user’s selected language while preserving their original pronunciation.
+
+For example:
+
+* A user who selects English should see the terms written in English letters.
+* A user who selects Hindi should see the terms written in Devanagari.
+* A user who selects Japanese should see the terms written in Japanese script.
+* A user who selects French should see the terms written in the Latin alphabet appropriate for French readers.
+
+In every language, the transliteration should help the learner pronounce the original Sanskrit or Malayalam word as accurately as possible. The application should preserve the original term internally while displaying an appropriate transliterated form for the selected language.
+
+⸻
+
+5. AI Voice Localization
+
+The AI Guru should speak in the user’s selected language.
+
+When teaching traditional Kathakali words:
+
+* Pronounce Sanskrit and Malayalam terms according to their authentic pronunciation.
+* Explain their meaning in the user’s selected language.
+* If helpful, also show the original script alongside the transliteration so learners can recognize the traditional form.
+
+⸻
+
+6. Future-Ready Localization
+
+Design the application with a scalable internationalization system so every page, lesson, notification, and AI response can be translated consistently as the application grows.

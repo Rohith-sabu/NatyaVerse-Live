@@ -1,0 +1,23 @@
+Expand my existing Kathakali Learning AI project by transforming it into the world’s most advanced AI-powered Kathakali learning, preservation, and research platform. The application should be designed with a premium, scalable architecture that supports students, teachers, artists, researchers, cultural institutions, and international learners while respecting the traditions of Kathakali.
+
+Create a powerful AI Digital Guru that acts as a personal mentor for every user. The AI Guru should remember the learner’s progress, create personalized daily study plans, recommend lessons based on strengths and weaknesses, answer questions about Kathakali, explain stories, mudras, music, costumes, characters, and performance techniques, provide motivation, and guide students from beginner level to advanced performer.
+
+Develop an AI Motion Analysis Studio that uses the device camera to analyze mudras, facial expressions, eye movements, neck movements, body posture, walking techniques, rhythm, and timing. The AI should compare the learner’s performance with reference demonstrations and generate detailed reports, scores, improvement suggestions, and personalized practice plans.
+
+Create a Virtual Gurukulam Experience inspired by traditional Kerala learning environments. Users should be able to enter different learning halls including Mudra Hall, Music Hall, Story Hall, Makeup Hall, Costume Hall, Performance Hall, Research Hall, and Assessment Hall. The AI Guru should guide students through every section with immersive educational content.
+
+Introduce an AI Story Cinema where every Aattakatha is presented as an educational visual experience. The AI Guru should narrate the complete story while synchronized AI-generated educational visuals illustrate each scene. At important moments, the AI should pause to explain the story, characters, mudras, facial expressions, music, and cultural significance before continuing.
+
+Create a Digital Heritage Archive to preserve Kathakali knowledge. Include sections for manuscripts, historical photographs, costumes, ornaments, musical instruments, stage traditions, biographies of renowned gurus and artists, research materials, and historical references. The system should allow future additions of authenticated archival material by authorized administrators.
+
+Develop an AI Research Assistant capable of searching the platform’s verified database. Users should be able to ask questions such as “Show all Pacha characters,” “List Aattakathas based on the Mahabharata,” or “Find scenes featuring Hanuman,” and receive accurate results from the application’s content.
+
+Create an International Learning Platform supporting multilingual education, localized interfaces, transliteration of traditional terms, AI voice guidance, subtitles, and personalized learning for students from different countries while preserving the authentic pronunciation of Sanskrit and Malayalam terms.
+
+Add a National Digital Academy with separate dashboards for students, teachers, administrators, researchers, and institutions. Teachers should be able to create courses, review assignments, assess performances, and monitor student progress. Students should have personalized dashboards showing achievements, certificates, daily practice, and learning statistics.
+
+Design the platform with a Digital Preservation Mission. The system should prioritize authenticity by allowing only verified educational content, maintaining references to trusted Kathakali sources, and supporting future collaboration with cultural organizations, educational institutions, and authorized experts.
+
+Build the project using a clean, modular, and scalable architecture with responsive design, smooth animations, accessibility support, secure authentication, cloud synchronization, multilingual capabilities, and a professional user experience. The application should be future-ready so that new lessons, Aattakathas, music, research materials, educational features, and institutional collaborations can be added without redesigning the platform.
+
+The ultimate goal is to create a world-class digital learning platform that preserves the heritage of Kathakali, makes it accessible to learners around the world, and serves as a comprehensive educational resource for future generations while maintaining the highest standards of authenticity and cultural respect.

@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Home, Camera, Library, MessageCircle, Trophy, User, Flame, BookOpen, LayoutDashboard } from "lucide-react";
+import { Home, Camera, Library, MessageCircle, Trophy, User, Flame, BookOpen, LayoutDashboard, Music } from "lucide-react";
 import { useAuth } from "@workspace/replit-auth-web";
 import { useEffect, useState, useRef } from "react";
 import { fetchStats } from "@/lib/api";
@@ -32,6 +32,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { href: "/practice", label: "Practice Studio", icon: Camera },
     { href: "/library", label: "Mudra Library", icon: Library },
+    { href: "/sopanam", label: "Sopanam Music", icon: Music },
     { href: "/teacher", label: "Guru Chat", icon: MessageCircle },
     { href: "/achievements", label: "Achievements", icon: Trophy },
   ];
@@ -54,7 +55,9 @@ export function Sidebar({ onNavigate }: SidebarProps) {
         {links.map((link) => {
           const isActive = link.href === "/"
             ? location === "/" || location.startsWith("/stories")
-            : location === link.href;
+            : link.href === "/library"
+              ? location === "/library" || location.startsWith("/mudra")
+              : location === link.href;
           return (
             <Link key={link.href} href={link.href} onClick={onNavigate}>
               <div

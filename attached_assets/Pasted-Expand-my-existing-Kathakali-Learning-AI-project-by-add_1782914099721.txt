@@ -1,0 +1,158 @@
+Expand my existing Kathakali Learning AI project by adding a new premium section called Kathakali Ultimate Experience.
+
+The goal is to create an application that feels like a complete digital universe dedicated to Kathakali rather than just a learning app.
+
+Create the following advanced modules.
+
+AI Smart Learning Brain
+
+Develop an AI engine that continuously learns from every user’s learning style.
+
+The AI should:
+
+* Predict difficult topics.
+* Automatically change lesson difficulty.
+* Create personalized daily schedules.
+* Generate intelligent quizzes.
+* Recommend revision sessions.
+* Detect weak areas.
+* Suggest improvement plans.
+* Generate weekly and monthly reports.
+* Maintain a complete learning history.
+
+⸻
+
+Digital Twin
+
+Create a digital student profile that grows with the learner.
+
+The profile should include:
+
+* Learning statistics
+* Study hours
+* Practice hours
+* Mudra mastery
+* Song mastery
+* Story mastery
+* AI performance score
+* Certificates
+* Competition history
+* Awards
+* Progress graphs
+* Learning milestones
+* Personal portfolio
+
+⸻
+
+AI Memory System
+
+The application should remember:
+
+* Every lesson completed
+* Every mistake
+* Every practice session
+* Favourite stories
+* Favourite songs
+* Frequently asked questions
+* Teacher comments
+* AI recommendations
+
+The AI should use this information to improve future learning recommendations.
+
+⸻
+
+Dynamic Home Screen
+
+Every time the user opens the app, the dashboard should be personalized.
+
+Display:
+
+* Today’s practice plan
+* Continue learning
+* AI recommendations
+* Upcoming competitions
+* Recent achievements
+* Daily challenge
+* Daily mudra
+* Daily slokam
+* Daily story
+* Motivational quote
+* Learning streak
+* Weekly progress
+
+⸻
+
+AI Recommendation Engine
+
+Whenever a student completes a topic, the AI should automatically recommend:
+
+* Related stories
+* Related mudras
+* Related songs
+* Related ragas
+* Related talas
+* Related quizzes
+* Related videos
+* Related notes
+* Related performances
+
+⸻
+
+Smart Download Center
+
+Allow users to download authorized lessons, notes, and media for offline learning.
+
+The application should automatically:
+
+* Resume interrupted downloads
+* Verify file integrity
+* Organize downloads
+* Sync progress when online
+
+⸻
+
+Universal Search
+
+Create an intelligent search system capable of searching across:
+
+* Stories
+* Songs
+* Slokams
+* Mudras
+* Characters
+* Teachers
+* Artists
+* Instruments
+* Ragas
+* Talas
+* Videos
+* Notes
+* Quizzes
+* Certificates
+
+Support voice search and multilingual search.
+
+⸻
+
+Premium User Interface
+
+The interface should include:
+
+* Fluid animations
+* High-quality illustrations
+* Elegant transitions
+* Responsive layouts
+* Modern navigation
+* Accessibility features
+* Beautiful loading screens
+* Adaptive themes
+* Clear icons
+* Consistent design language
+
+⸻
+
+Future Ready
+
+Build the project using a modular architecture that allows future expansion with new courses, AI capabilities, learning modules, cultural archives, institutional partnerships, and emerging technologies while maintaining high performance, reliability, and maintainability.
+
+The objective is to create a premium educational platform that students, teachers, researchers, and cultural institutions can rely on for learning, preserving, and sharing Kathakali with future generations.

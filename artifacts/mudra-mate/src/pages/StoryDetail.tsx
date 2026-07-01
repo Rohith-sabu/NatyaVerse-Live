@@ -8,6 +8,7 @@ import {
   ArrowLeft, Users, Music, BookOpen, Layers, Star, ChevronRight,
   Play, Video, BookMarked, Zap, ListOrdered, GraduationCap,
   ChevronDown, ChevronUp, ExternalLink, Eye, Hand, Mic2,
+  Trophy, Award, CheckCircle, XCircle,
 } from "lucide-react";
 import { getStoryById } from "@/lib/stories";
 import { mudras } from "@/lib/data";
@@ -39,13 +40,14 @@ function getMovementGuide(role: string) {
 }
 
 /* ─── TABS ───────────────────────────────────────────────────── */
-type Tab = "overview" | "scenes" | "watch" | "learn" | "practice";
+type Tab = "overview" | "scenes" | "watch" | "learn" | "practice" | "quiz";
 const TABS: { id: Tab; label: string; icon: React.ElementType }[] = [
   { id: "overview", label: "Overview",   icon: BookOpen  },
   { id: "scenes",   label: "Scenes",     icon: ListOrdered },
   { id: "watch",    label: "Watch",      icon: Video     },
   { id: "learn",    label: "Learn",      icon: GraduationCap },
   { id: "practice", label: "Practice",   icon: Zap       },
+  { id: "quiz",     label: "Quiz",       icon: Trophy    },
 ];
 
 /* ─── Scene card ─────────────────────────────────────────────── */
@@ -533,8 +535,270 @@ export default function StoryDetail() {
               </div>
             </div>
           )}
+
+          {/* ── QUIZ ── */}
+          {tab === "quiz" && (
+            <QuizPanel story={story} />
+          )}
         </motion.div>
       </AnimatePresence>
+    </div>
+  );
+}
+
+/* ─── QUIZ PANEL ───────────────────────────────────────────────────── */
+interface QuizQuestion {
+  question: string;
+  options: string[];
+  correct: number;
+  explanation: string;
+}
+
+function generateQuiz(story: import("@/lib/stories").KathakaliStory): QuizQuestion[] {
+  const q: QuizQuestion[] = [];
+
+  q.push({
+    question: `What is the source text of "${story.title}"?`,
+    options: [
+      story.source,
+      "Natya Shastra",
+      "Rigveda",
+      "A random folktale",
+    ],
+    correct: 0,
+    explanation: `This story is drawn from the ${story.source}, a classical Sanskrit text.`,
+  });
+
+  q.push({
+    question: `Which category does "${story.title}" belong to?`,
+    options: ["Epic", "Puranic", "Devotional", "Heroic"].map((c) => c === story.category ? `${c} (correct)` : c),
+    correct: ["Epic", "Puranic", "Devotional", "Heroic"].indexOf(story.category),
+    explanation: `It is classified as ${story.category} because of its narrative source and thematic tradition.`,
+  });
+
+  if (story.mainCharacters.length >= 2) {
+    q.push({
+      question: `Who is ${story.mainCharacters[0].name} in this story?`,
+      options: [
+        story.mainCharacters[0].description,
+        story.mainCharacters[1]?.description || "A minor supporting character",
+        "The villain of the story",
+        "A comic relief character",
+      ],
+      correct: 0,
+      explanation: `${story.mainCharacters[0].name} plays the role of ${story.mainCharacters[0].role}.`,
+    });
+  }
+
+  if (story.mudrasUsed.length > 0) {
+    q.push({
+      question: `Which mudra is commonly used in "${story.title}"?`,
+      options: [
+        story.mudrasUsed[0].charAt(0).toUpperCase() + story.mudrasUsed[0].slice(1),
+        "Mayura",
+        "Shikhara",
+        "Anjali",
+      ],
+      correct: 0,
+      explanation: `The ${story.mudrasUsed[0]} mudra features prominently in this Aattakatha.`,
+    });
+  }
+
+  if (story.importantScenes.length >= 2) {
+    q.push({
+      question: `Which of these is a key scene in "${story.title}"?`,
+      options: [
+        story.importantScenes[0],
+        "A random cooking scene",
+        "Characters discussing the weather",
+        "A modern dance performance",
+      ],
+      correct: 0,
+      explanation: `This scene carries the emotional and narrative weight of the story.`,
+    });
+  }
+
+  if (story.sopanamSongs.length > 0) {
+    q.push({
+      question: `Which Sopanam song is associated with "${story.title}"?`,
+      options: [
+        story.sopanamSongs[0].title,
+        "Bollywood Hit Song",
+        "Pop Music Track",
+        "Western Classical Symphony",
+      ],
+      correct: 0,
+      explanation: `"${story.sopanamSongs[0].title}" is a traditional Padam used in this Aattakatha.`,
+    });
+  }
+
+  return q;
+}
+
+function QuizPanel({ story }: { story: import("@/lib/stories").KathakaliStory }) {
+  const [started, setStarted] = useState(false);
+  const [current, setCurrent] = useState(0);
+  const [answers, setAnswers] = useState<number[]>([]);
+  const [showResults, setShowResults] = useState(false);
+
+  const questions = generateQuiz(story);
+  const score = answers.reduce((acc, a, i) => acc + (a === questions[i]?.correct ? 1 : 0), 0);
+  const percent = Math.round((score / questions.length) * 100);
+  const passed = percent >= 70;
+
+  if (!started) {
+    return (
+      <div className="space-y-5">
+        <Card className="border-border">
+          <CardContent className="p-6 text-center space-y-4">
+            <div className="w-16 h-16 mx-auto rounded-full bg-primary/10 flex items-center justify-center">
+              <Trophy size={32} className="text-primary" />
+            </div>
+            <div>
+              <h3 className="font-serif font-bold text-xl">{story.title} Quiz</h3>
+              <p className="text-sm text-muted-foreground mt-1">
+                Test your knowledge of this Aattakatha
+              </p>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="p-3 bg-muted/40 rounded-lg">
+                <p className="text-lg font-bold">{questions.length}</p>
+                <p className="text-xs text-muted-foreground">Questions</p>
+              </div>
+              <div className="p-3 bg-muted/40 rounded-lg">
+                <p className="text-lg font-bold">70%</p>
+                <p className="text-xs text-muted-foreground">To Pass</p>
+              </div>
+              <div className="p-3 bg-muted/40 rounded-lg">
+                <p className="text-lg font-bold">Characters</p>
+                <p className="text-xs text-muted-foreground">Tested</p>
+              </div>
+              <div className="p-3 bg-muted/40 rounded-lg">
+                <p className="text-lg font-bold">Mudras</p>
+                <p className="text-xs text-muted-foreground">Tested</p>
+              </div>
+            </div>
+            <Button size="lg" onClick={() => setStarted(true)} className="w-full sm:w-auto">
+              Start Quiz
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  if (showResults) {
+    return (
+      <div className="space-y-5">
+        <Card className={passed ? "border-emerald-300 bg-emerald-50/30" : "border-amber-300 bg-amber-50/30"}>
+          <CardContent className="p-6 text-center space-y-4">
+            <div className="w-16 h-16 mx-auto rounded-full bg-card flex items-center justify-center border-2">
+              {passed ? <Award size={32} className="text-emerald-600" /> : <Trophy size={32} className="text-amber-600" />}
+            </div>
+            <div>
+              <h3 className="font-serif font-bold text-xl">
+                {passed ? "Congratulations!" : "Keep Learning"}
+              </h3>
+              <p className="text-sm text-muted-foreground mt-1">
+                You scored {score} out of {questions.length} ({percent}%)
+              </p>
+            </div>
+            {passed && (
+              <div className="p-4 bg-white rounded-lg border border-emerald-200 space-y-2">
+                <div className="flex items-center justify-center gap-2">
+                  <Award size={20} className="text-emerald-600" />
+                  <h4 className="font-serif font-bold text-lg text-emerald-800">Completion Certificate</h4>
+                </div>
+                <p className="text-sm text-emerald-700">{story.title} — Aattakatha Scholar</p>
+                <p className="text-xs text-muted-foreground">Completed on {new Date().toLocaleDateString()}</p>
+              </div>
+            )}
+            <div className="flex gap-2 justify-center">
+              <Button variant="outline" onClick={() => { setStarted(false); setCurrent(0); setAnswers([]); setShowResults(false); }}>
+                Retake Quiz
+              </Button>
+              <Link href="/achievements">
+                <Button>View Achievements</Button>
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Question review */}
+        <div className="space-y-3">
+          <h4 className="font-serif font-bold text-base">Review</h4>
+          {questions.map((q, i) => {
+            const correct = answers[i] === q.correct;
+            return (
+              <Card key={i} className={correct ? "border-emerald-200" : "border-rose-200"}>
+                <CardContent className="p-4 space-y-2">
+                  <div className="flex items-start gap-2">
+                    {correct ? <CheckCircle size={16} className="text-emerald-500 mt-0.5" /> : <XCircle size={16} className="text-rose-500 mt-0.5" />}
+                    <p className="text-sm font-medium">{q.question}</p>
+                  </div>
+                  <p className="text-xs text-muted-foreground ml-6">{q.explanation}</p>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  const q = questions[current];
+  return (
+    <div className="space-y-5">
+      <div className="flex items-center justify-between">
+        <p className="text-sm text-muted-foreground">Question {current + 1} of {questions.length}</p>
+        <div className="w-32 bg-border rounded-full h-2">
+          <div className="bg-primary h-2 rounded-full transition-all" style={{ width: `${((current + 1) / questions.length) * 100}%` }} />
+        </div>
+      </div>
+
+      <Card className="border-border">
+        <CardContent className="p-6 space-y-4">
+          <h3 className="font-medium text-base">{q.question}</h3>
+          <div className="space-y-2">
+            {q.options.map((opt, i) => (
+              <button
+                key={i}
+                onClick={() => {
+                  const next = [...answers];
+                  next[current] = i;
+                  setAnswers(next);
+                }}
+                className={`w-full text-left p-3 rounded-lg border text-sm transition-all ${
+                  answers[current] === i
+                    ? "border-primary bg-primary/5 text-primary"
+                    : "border-border hover:border-primary/40 hover:bg-muted/30"
+                }`}
+              >
+                {String.fromCharCode(65 + i)}. {opt}
+              </button>
+            ))}
+          </div>
+          <div className="flex justify-between pt-2">
+            {current > 0 && (
+              <Button variant="ghost" size="sm" onClick={() => setCurrent((c) => c - 1)}>
+                Previous
+              </Button>
+            )}
+            <div className="flex-1" />
+            {answers[current] !== undefined && (
+              <Button
+                size="sm"
+                onClick={() => {
+                  if (current < questions.length - 1) setCurrent((c) => c + 1);
+                  else setShowResults(true);
+                }}
+              >
+                {current < questions.length - 1 ? "Next" : "Finish"}
+              </Button>
+            )}
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }

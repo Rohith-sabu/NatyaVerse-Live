@@ -1,0 +1,131 @@
+Part 6 – Complete Video Learning, Lecture & Notes System
+
+Expand the existing Kathakali Learning AI project by adding a Complete Learning Resources section inside every Aattakatha and every learning topic.
+
+Every topic must contain the following three sections.
+
+⸻
+
+Section 1 – Complete Performance Video
+
+Provide a dedicated section called Complete Performance.
+
+This section should contain one complete recorded Kathakali performance of the selected topic.
+
+Requirements:
+
+* Display the full performance from beginning to end.
+* Do not divide the main performance into multiple videos.
+* If the performance is 1 hour, display the full 1-hour recording.
+* If the performance is 2 hours, display the full 2-hour recording.
+* If the performance is 3 hours or longer, display the complete recording without removing any scenes.
+
+Video player features:
+
+* Play
+* Pause
+* Forward
+* Rewind
+* Picture-in-picture
+* Full screen
+* Playback speed (0.5× to 2×)
+* Quality selection
+* Resume from last watched position
+* Scene bookmarks
+* Subtitle support
+* Multi-language subtitle support
+
+The application should support legally licensed recordings or recordings uploaded by authorized teachers or organizations. The system should also be designed to support future additions of new performances.
+
+⸻
+
+Section 2 – Complete Lecture
+
+Provide a dedicated section called Complete Lecture.
+
+This should be a complete lesson explaining the selected topic from beginning to end.
+
+Include:
+
+* Full topic explanation
+* Story explanation
+* Character analysis
+* Scene-by-scene explanation
+* Mudras used
+* Facial expressions
+* Body movements
+* Music explanation
+* Costume explanation
+* Makeup explanation
+* Performance techniques
+* Common mistakes
+* Examination tips
+* Practice guidance
+
+The lecture should support:
+
+* AI Guru explanation
+* Recorded teacher lectures
+* Video lectures
+* Audio lectures
+* Slide presentations
+* Multi-language support
+* Search within the lecture
+* Bookmarks
+
+⸻
+
+Section 3 – Complete Study Notes
+
+Provide a dedicated Study Notes section.
+
+The notes should include:
+
+* Complete chapter notes
+* Story summary
+* Detailed explanation
+* Important points
+* Character descriptions
+* Mudras used
+* Rasas used
+* Songs used
+* Ragas
+* Talas
+* Frequently asked questions
+* Examination questions
+* Practice questions
+* Revision notes
+* Key terms
+* Glossary
+* References
+
+Additional features:
+
+* Read online
+* Download (where permitted)
+* Print-friendly format
+* Bookmark pages
+* Highlight text
+* Add personal notes
+* Search within notes
+* AI-generated summaries
+* AI question generation
+* Progress tracking
+
+⸻
+
+Learning Flow
+
+Every topic in the application should follow the same learning sequence:
+
+1. AI Story Classroom
+2. AI Performance Learning
+3. Music & Padam Library
+4. Complete Performance Video
+5. Complete Lecture
+6. Complete Study Notes
+7. Quiz & Assessment
+8. AI Practice
+9. Final Certification
+
+The user should be able to complete an entire topic without needing to leave the application, while respecting copyright and licensing requirements for any recorded videos, lectures, or study materials included in the platform.

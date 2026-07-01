@@ -1,0 +1,114 @@
+Expand my existing Kathakali Learning AI project into a premium, production-ready mobile application that feels comparable to the highest-quality educational apps available today. Every screen should be modern, responsive, visually attractive, and highly optimized. The application should prioritize smooth performance, intuitive navigation, accessibility, reliability, and cultural authenticity.
+
+Create a new section called Kathakali Experience Hub that contains four flagship experiences.
+
+Experience 1 – AI Gurukulam World
+
+Design a beautiful interactive 3D Gurukulam inspired by traditional Kerala architecture. Users should be able to move through the campus using intuitive on-screen navigation controls that work smoothly on both mobile phones and tablets. Navigation should be responsive and easy to understand, with clear visual indicators and no unnecessary complexity.
+
+The campus should include:
+
+* Story Academy
+* Mudra Academy
+* Music Academy
+* Makeup Academy
+* Costume Academy
+* Performance Theatre
+* Digital Museum
+* Research Library
+* AI Guru Office
+* Meditation Garden
+* Achievement Gallery
+* Student Practice Arena
+
+Each location should contain interactive learning experiences, animations, and AI-guided lessons.
+
+⸻
+
+Experience 2 – AI Performance Studio
+
+Create a professional practice studio where students can:
+
+* Practice complete performances
+* Compare their movements with reference demonstrations
+* Receive AI feedback on mudras, expressions, posture, rhythm, and timing
+* View progress reports
+* Save practice history
+* Replay recordings
+* Practice difficult scenes repeatedly
+
+Include intelligent camera tracking, performance analytics, and personalized improvement suggestions.
+
+⸻
+
+Experience 3 – Cultural Discovery Center
+
+Create a premium digital museum featuring:
+
+* Interactive Kathakali timeline
+* Character encyclopedia
+* Costume explorer
+* Instrument gallery
+* Artist biographies
+* Historical archives
+* Story maps
+* Interactive Kerala cultural heritage exhibits
+
+Every object should include narrated explanations, educational animations, and related learning recommendations.
+
+⸻
+
+Experience 4 – Global Learning Community
+
+Create a secure learning community where users can:
+
+* Join study groups
+* Participate in discussion forums
+* Attend live workshops
+* Follow teachers
+* Share practice progress
+* View announcements
+* Participate in educational challenges
+* Earn achievement badges
+
+Include moderation tools, privacy settings, and reporting features.
+
+⸻
+
+Premium User Experience
+
+Design the interface with:
+
+* Beautiful animations
+* Smooth page transitions
+* Responsive layouts
+* Fast loading
+* Consistent typography
+* Elegant Kerala-inspired colors
+* Dark mode and light mode
+* Offline support for downloaded content where permitted
+* Automatic cloud synchronization
+* Secure user authentication
+* Data backup and recovery
+
+⸻
+
+Advanced Personalization
+
+The AI should learn from each student’s progress and personalize:
+
+* Daily lessons
+* Practice schedules
+* Revision plans
+* Quiz difficulty
+* Recommended Aattakathas
+* Music practice
+* Mudra exercises
+
+⸻
+
+Reliability and Performance
+
+Build the application using a clean, modular architecture with comprehensive error handling. Optimize it for smooth performance on a wide range of Android devices and tablets. Ensure responsive controls, clear navigation, stable media playback, efficient resource management, and scalable infrastructure that can support future updates without major redesigns.
+
+The application should provide a premium learning experience that combines authentic Kathakali education with modern technology while remaining intuitive, reliable, visually engaging, and suitable for long-term growth.

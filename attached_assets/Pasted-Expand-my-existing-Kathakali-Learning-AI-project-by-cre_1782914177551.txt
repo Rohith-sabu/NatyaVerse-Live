@@ -1,0 +1,130 @@
+Expand my existing Kathakali Learning AI project by creating a new premium module called Kathakali Intelligence Center.
+
+The objective is to transform the application into a complete intelligent digital academy that continuously evolves while preserving the authenticity of Kathakali.
+
+Create the following advanced systems.
+
+AI Knowledge Engine
+
+Build a centralized AI knowledge engine that connects every lesson, Aattakatha, mudra, song, slokam, raga, tala, costume, makeup style, character, artist, instrument, and historical reference.
+
+Whenever a learner studies any topic, the AI should automatically recommend all related educational resources and explain how they are connected.
+
+⸻
+
+Intelligent Learning Map
+
+Replace ordinary lesson lists with an interactive learning map.
+
+The map should visually display:
+
+* Completed lessons
+* Current learning path
+* Locked lessons
+* Recommended next lessons
+* Mastered skills
+* Practice reminders
+* Assessment milestones
+
+The map should update dynamically as the student progresses.
+
+⸻
+
+AI Classroom Assistant
+
+During every lesson, the AI assistant should be able to:
+
+* Answer questions instantly.
+* Explain difficult words.
+* Translate explanations into the selected language.
+* Repeat demonstrations.
+* Recommend additional practice.
+* Generate revision summaries.
+* Create custom quizzes.
+* Highlight common mistakes.
+
+⸻
+
+Student Achievement Vault
+
+Create a permanent digital vault storing:
+
+* Certificates
+* Awards
+* Competition history
+* Assessment reports
+* AI feedback
+* Practice statistics
+* Learning milestones
+* Teacher comments
+* Personal achievements
+
+Everything should remain organized and searchable.
+
+⸻
+
+Smart Notification Center
+
+Send intelligent reminders for:
+
+* Daily practice
+* Lesson completion
+* Revision sessions
+* Competition registration
+* New educational content
+* Upcoming assessments
+* Achievement celebrations
+
+Allow users to customize notification preferences.
+
+⸻
+
+AI Mentor Reports
+
+Generate detailed weekly and monthly reports containing:
+
+* Skills improved
+* Skills requiring attention
+* Total study time
+* Practice frequency
+* Learning consistency
+* Recommended goals
+* Personalized next steps
+
+Present these reports using clean charts and easy-to-understand summaries.
+
+⸻
+
+Digital Resource Manager
+
+Organize all educational resources into one place, including:
+
+* Lessons
+* Videos
+* Audio
+* Notes
+* Images
+* Research references
+* Downloaded content
+
+Provide advanced search, filters, bookmarks, and favorites.
+
+⸻
+
+Premium Engineering Standards
+
+Build the application with:
+
+* Modular architecture
+* Secure authentication
+* Responsive design
+* Fast loading
+* Efficient media handling
+* Smooth animations
+* Reliable synchronization
+* Robust error handling
+* Scalable database design
+* Accessibility support
+* Clean, maintainable code
+
+The application should be engineered for long-term growth so that future courses, learning resources, AI capabilities, institutional partnerships, and cultural archives can be integrated without major redesign.

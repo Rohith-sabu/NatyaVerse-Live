@@ -9,6 +9,8 @@ import StoryDetail from "@/pages/StoryDetail";
 import Dashboard from "@/pages/Dashboard";
 import PracticeStudio from "@/pages/PracticeStudio";
 import MudraLibrary from "@/pages/MudraLibrary";
+import MudraDetail from "@/pages/MudraDetail";
+import SopanamLibrary from "@/pages/SopanamLibrary";
 import TeacherChat from "@/pages/TeacherChat";
 import Achievements from "@/pages/Achievements";
 import Profile from "@/pages/Profile";
@@ -64,6 +66,8 @@ function Router() {
             <Route path="/dashboard" component={Dashboard} />
             <Route path="/practice" component={PracticeStudio} />
             <Route path="/library" component={MudraLibrary} />
+            <Route path="/mudra/:id" component={MudraDetail} />
+            <Route path="/sopanam" component={SopanamLibrary} />
             <Route path="/teacher" component={TeacherChat} />
             <Route path="/achievements" component={Achievements} />
             <Route path="/profile" component={Profile} />

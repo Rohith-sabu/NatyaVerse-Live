@@ -1,0 +1,132 @@
+Part 4 – AI Story Classroom & Complete Learning Experience
+
+Expand the existing Kathakali Learning AI project by adding a premium module called AI Story Classroom.
+
+Feature 1 – AI Story Classroom
+
+Every Aattakatha (100+ and expandable) must have an AI Story Classroom.
+
+When a user opens an Aattakatha, the first option should be:
+
+📖 AI Story Classroom
+
+This classroom should recreate the feeling of learning from a real Kathakali guru.
+
+Include:
+
+* AI-generated classroom environment
+* Virtual Kathakali teacher (AI Guru)
+* AI voice narration
+* AI-generated educational videos
+* Story explained scene by scene
+* Character introductions
+* Background music
+* Traditional Kerala classroom atmosphere
+* Full-screen classroom mode
+* Play, pause, rewind and bookmarks
+* Multiple playback speeds
+* Support for all selected languages
+
+The AI Guru should narrate the complete story from beginning to end while synchronized AI-generated educational visuals are displayed.
+
+⸻
+
+Feature 2 – Complete Performance Learning
+
+The second option should be:
+
+🎭 Learn the Performance
+
+Every Aattakatha should contain a complete Kathakali learning course divided into three separate learning modes.
+
+Sub Option 1 – Learn Mudras
+
+Teach every mudra used in the selected Aattakatha.
+
+Include:
+
+* AI-generated demonstrations
+* Hand movement animations
+* Finger placement
+* Practice mode
+* Camera-based AI correction
+* Slow-motion playback
+* Step-by-step learning
+
+⸻
+
+Sub Option 2 – Learn Expressions & Performance
+
+Teach everything except the mudras.
+
+Include:
+
+* Facial expressions
+* Eye movements
+* Eyebrow movements
+* Neck movements
+* Body posture
+* Walking
+* Stage movements
+* Character behaviour
+* Costume explanation
+* Makeup explanation
+
+Use AI-generated images and educational videos for every lesson.
+
+⸻
+
+Sub Option 3 – Complete AI Guru Training
+
+Provide one complete lesson where the AI Guru teaches the entire Aattakatha exactly as if teaching a real student.
+
+Include:
+
+* Story explanation
+* Mudras
+* Expressions
+* Body movements
+* Characterisation
+* Stage performance
+* Common mistakes
+* Practice guidance
+* Final performance tips
+
+Use AI-generated educational photos, animations and videos throughout the lesson.
+
+⸻
+
+Feature 3 – Complete Music Learning
+
+Every Aattakatha should have a dedicated Music section.
+
+Include:
+
+* Every verified song used in that Aattakatha
+* Slokams
+* Padams
+* Ashtapadis
+* Scene-wise songs
+* Character-wise songs
+
+For every song provide:
+
+* Audio player
+* Lyrics (where legally permitted)
+* Meaning
+* Translation
+* Pronunciation guide
+* Raga
+* Tala
+* AI explanation
+* Related mudras
+* Related rasas
+* Practice mode
+
+The music should be generated using a high-quality AI singing voice designed to sound melodious, expressive, and suitable for Kathakali performance practice, while preserving the traditional musical style. Users should also be able to switch to recordings by human performers whenever those are available and properly licensed.
+
+⸻
+
+Goal
+
+The user should feel like they are attending a real Kathakali Gurukulam where an AI Guru teaches stories, performances, mudras, music, expressions, and complete Aattakathas in a structured classroom environment using advanced AI technology.
