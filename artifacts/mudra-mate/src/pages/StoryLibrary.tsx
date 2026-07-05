@@ -6,8 +6,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Search, BookOpen, ChevronRight, Users, Music2,
   Music, Layers, BookMarked, ChevronDown, ChevronUp,
+  Sparkles,
 } from "lucide-react";
 import { stories, storyCategories, type KathakaliStory } from "@/lib/stories";
+import { ashtapadiSongs, type Ashtapadi } from "@/lib/ashtapadi";
 import { Link } from "wouter";
 
 /* ─── colour maps ─────────────────────────────────────────────── */
@@ -375,9 +377,120 @@ function SopanamTab() {
   );
 }
 
+/* ─── ASHTAPATI MUSIC TAB ───────────────────────────────────── */
+function AshtapatiTab() {
+  const [search, setSearch] = useState("");
+  const filtered = useMemo(() => {
+    if (!search) return ashtapadiSongs;
+    const s = search.toLowerCase();
+    return ashtapadiSongs.filter(
+      (song) =>
+        song.title.toLowerCase().includes(s) ||
+        song.aattakatha.toLowerCase().includes(s) ||
+        song.raga.toLowerCase().includes(s) ||
+        song.character.toLowerCase().includes(s)
+    );
+  }, [search]);
+
+  return (
+    <div className="space-y-5">
+      {/* Stats */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {[
+          { label: "Ashtapadis", value: ashtapadiSongs.length, color: "text-primary" },
+          { label: "Aattakathas", value: new Set(ashtapadiSongs.map(s => s.aattakatha)).size, color: "text-amber-600" },
+          { label: "Ragas", value: new Set(ashtapadiSongs.map(s => s.raga)).size, color: "text-rose-600" },
+          { label: "Characters", value: new Set(ashtapadiSongs.map(s => s.character)).size, color: "text-emerald-600" },
+        ].map((s) => (
+          <div key={s.label} className="bg-card border border-border rounded-lg p-3 text-center">
+            <p className={`text-xl font-bold font-serif ${s.color}`}>{s.value}</p>
+            <p className="text-xs text-muted-foreground">{s.label}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Intro */}
+      <Card className="bg-primary/5 border-primary/20">
+        <CardContent className="pt-4 pb-4">
+          <div className="flex items-start gap-3">
+            <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <Sparkles size={18} className="text-primary" />
+            </div>
+            <div className="space-y-1">
+              <h3 className="font-serif font-semibold text-foreground">About Ashtapati Music</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Ashtapadis are the 24 lyrical verses from Jayadeva’s Gita Govinda (12th century).
+                In Kathakali, selected verses are sung as Kritis during key emotional scenes.
+                Each Ashtapadi carries a specific rasa (emotion) and is matched to a particular raga and tala.
+              </p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Search */}
+      <div className="relative">
+        <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+        <Input
+          placeholder="Search Ashtapadis by title, Aattakatha, raga, or character..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="pl-9 bg-card"
+        />
+      </div>
+
+      {/* Cards */}
+      {filtered.length === 0 ? (
+        <div className="py-16 text-center text-muted-foreground">
+          <Sparkles size={40} className="mx-auto mb-3 opacity-40" />
+          <p className="text-lg">No Ashtapadis found</p>
+          <button onClick={() => setSearch("")} className="mt-3 text-primary text-sm hover:underline">Clear search</button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {filtered.map((song, i) => (
+            <Link key={song.id} href={`/ashtapadi/${song.id}`}>
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.04 }}
+                className="group"
+              >
+                <Card className="border-border hover:border-primary/40 hover:shadow-sm transition-all cursor-pointer h-full">
+                  <CardContent className="p-4 space-y-2">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <h3 className="font-serif font-bold text-sm group-hover:text-primary transition-colors">{song.title}</h3>
+                        <p className="text-xs text-muted-foreground">{song.sanskrit}</p>
+                      </div>
+                      <Badge variant="outline" className="text-xs shrink-0">
+                        {song.difficulty}
+                      </Badge>
+                    </div>
+                    <div className="flex flex-wrap gap-1">
+                      <Badge variant="outline" className="text-xs bg-pink-100 text-pink-700">Ashtapadi</Badge>
+                      <Badge variant="outline" className="text-xs">{song.aattakatha}</Badge>
+                      <Badge variant="outline" className="text-xs bg-amber-50 text-amber-700">{song.raga}</Badge>
+                    </div>
+                    <p className="text-xs text-muted-foreground line-clamp-2">{song.meaning}</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            </Link>
+          ))}
+        </div>
+      )}
+
+      <p className="text-center text-xs text-muted-foreground pt-2">
+        Showing {filtered.length} of {ashtapadiSongs.length} Ashtapadis
+      </p>
+    </div>
+  );
+}
+
 /* ─── MAIN LIBRARY PAGE ──────────────────────────────────────── */
 export default function StoryLibrary() {
-  const [activeTab, setActiveTab] = useState<"stories" | "sopanam">("stories");
+  const [activeTab, setActiveTab] = useState<"stories" | "sopanam" | "ashtapati">("stories");
 
   return (
     <div className="p-4 sm:p-6 max-w-7xl mx-auto space-y-6 pb-20">
@@ -429,6 +542,20 @@ export default function StoryLibrary() {
             {allSongs.length}
           </span>
         </button>
+        <button
+          onClick={() => setActiveTab("ashtapati")}
+          className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ${
+            activeTab === "ashtapati"
+              ? "bg-card text-foreground shadow-sm"
+              : "text-muted-foreground hover:text-foreground"
+          }`}
+        >
+          <Sparkles size={16} />
+          Ashtapati Music
+          <span className={`text-xs px-1.5 py-0.5 rounded-full font-bold ${activeTab === "ashtapati" ? "bg-primary text-primary-foreground" : "bg-border text-muted-foreground"}`}>
+            8
+          </span>
+        </button>
       </motion.div>
 
       {/* Tab content */}
@@ -440,7 +567,7 @@ export default function StoryLibrary() {
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.2 }}
         >
-          {activeTab === "stories" ? <StoriesTab /> : <SopanamTab />}
+          {activeTab === "stories" ? <StoriesTab /> : activeTab === "sopanam" ? <SopanamTab /> : <AshtapatiTab />}
         </motion.div>
       </AnimatePresence>
     </div>

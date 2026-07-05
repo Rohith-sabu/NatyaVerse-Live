@@ -1,0 +1,149 @@
+Project Update – Add “Basic Costumes & Makeup” Section
+
+Expand my existing KathakaliVerse AI project.
+
+Sidebar Update
+
+Update the sidebar to:
+
+* 📚 Library
+* 🏠 Dashboard
+* 🎓 Basics of Kathakali
+* 🥁 Basic Instruments
+* 🎨 Basic Costumes & Makeup ⭐ (New Menu)
+* 🎭 Practice Studio
+* ✋ Mudra Library
+* 🎼 Sopanam Music
+* 🎶 Ashtapati Music
+* 🤖 Guru Chat
+* 🏆 Achievements
+
+The new Basic Costumes & Makeup menu must appear directly below “Basic Instruments”.
+
+⸻
+
+Inside Basic Costumes & Makeup
+
+Create beginner-friendly learning sections:
+
+* Introduction to Kathakali Costume
+* Introduction to Kathakali Makeup
+* Costume Parts
+* Makeup Colours
+* Chutti (White Frame)
+* Crowns (Kireedam)
+* Ornaments
+* Character Types
+
+⸻
+
+Costume Learning
+
+Teach every costume part with:
+
+* Name
+* Malayalam Name
+* Purpose
+* History
+* Traditional Usage
+* High-quality Images
+* 3D Rotating Model
+* AI Explanation
+* Beginner Lesson
+* Video Demonstration
+* Quiz
+* Notes
+* Bookmark
+
+⸻
+
+Makeup Learning
+
+Teach:
+
+* Pacha
+* Kathi
+* Kari
+* Minukku
+* Chuvanna Thadi
+* Vella Thadi
+* Karutha Thadi
+
+For each type include:
+
+* Meaning
+* Character Type
+* Colours Used
+* Symbolism
+* Makeup Process
+* AI Explanation
+* 3D Demonstration
+* Video Demonstration
+* Quiz
+
+⸻
+
+Crown & Ornament Library
+
+For every crown and ornament include:
+
+* Name
+* Character Using It
+* Symbolism
+* Materials
+* 3D Viewer
+* AI Explanation
+
+⸻
+
+AI Costume Guru
+
+Create a dedicated AI Guru who teaches:
+
+* Costume dressing
+* Makeup sequence
+* Ornament placement
+* Character identification
+* Cultural significance
+
+⸻
+
+Interactive Dress-Up Mode
+
+Allow users to:
+
+* Dress a virtual Kathakali character
+* Apply makeup step by step
+* Add ornaments
+* Place the correct crown
+
+The AI should evaluate the accuracy and explain any mistakes.
+
+⸻
+
+Dashboard Integration
+
+Show:
+
+* 🎨 Costume of the Day
+* 👑 Character Makeup of the Day
+* Continue Learning
+* AI Recommendations
+* Learning Progress
+
+⸻
+
+User Interface
+
+The Basic Costumes & Makeup section should include:
+
+* Beautiful Kerala-inspired design
+* Smooth animations
+* Premium cards
+* Responsive layouts
+* AI voice guidance
+* Multilingual support
+* Fast loading
+* Offline access for downloaded educational content
+
+This module should provide beginners with a complete introduction to Kathakali costumes and makeup before they begin learning full performances.

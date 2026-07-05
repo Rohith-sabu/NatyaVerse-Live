@@ -8,10 +8,11 @@ import {
   ArrowLeft, Users, Music, BookOpen, Layers, Star, ChevronRight,
   Play, Video, BookMarked, Zap, ListOrdered, GraduationCap,
   ChevronDown, ChevronUp, ExternalLink, Eye, Hand, Mic2,
-  Trophy, Award, CheckCircle, XCircle,
+  Trophy, Award, CheckCircle, XCircle, Sparkles,
 } from "lucide-react";
 import { getStoryById } from "@/lib/stories";
 import { mudras } from "@/lib/data";
+import { ashtapadiSongs } from "@/lib/ashtapadi";
 
 /* ─── colour helpers ─────────────────────────────────────────── */
 const categoryColor: Record<string, string> = {
@@ -212,24 +213,8 @@ export default function StoryDetail() {
                   <CardHeader className="pb-3"><CardTitle className="font-serif text-lg text-primary">Historical Background</CardTitle></CardHeader>
                   <CardContent><p className="text-sm text-muted-foreground leading-relaxed">{story.background}</p></CardContent>
                 </Card>
-                <Card>
-                  <CardHeader className="pb-3">
-                    <CardTitle className="font-serif text-lg text-primary flex items-center gap-2">
-                      <Music size={17} /> Sopanam Songs
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    {story.sopanamSongs.map((song, i) => (
-                      <div key={i} className="border-l-2 border-accent pl-4 space-y-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <h4 className="font-medium text-sm text-foreground">{song.title}</h4>
-                          <Badge variant="outline" className="text-xs flex-shrink-0">{song.scene}</Badge>
-                        </div>
-                        <p className="text-xs text-muted-foreground leading-relaxed italic">"{song.meaning}"</p>
-                      </div>
-                    ))}
-                  </CardContent>
-                </Card>
+                {/* Songs Used in This Topic */}
+                <SongsInTopic story={story} />
               </div>
 
               <div className="space-y-4">
@@ -800,5 +785,88 @@ function QuizPanel({ story }: { story: import("@/lib/stories").KathakaliStory })
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+/* ─── SONGS USED IN THIS TOPIC ─────────────────────────────────────────────────── */
+function SongsInTopic({ story }: { story: import("@/lib/stories").KathakaliStory }) {
+  const [expandedSong, setExpandedSong] = useState<string | null>(null);
+
+  // Find ashtapadis associated with this Aattakatha (fuzzy match on story title)
+  const relatedAshtapadis = ashtapadiSongs.filter((a) => {
+    const storyTitle = story.title.toLowerCase();
+    const aatta = a.aattakatha.toLowerCase();
+    return aatta.includes(storyTitle) || storyTitle.includes(aatta.split(" (")[0] ?? "");
+  });
+
+  const hasSopanam = story.sopanamSongs.length > 0;
+  const hasAshtapadi = relatedAshtapadis.length > 0;
+  const totalSongs = story.sopanamSongs.length + relatedAshtapadis.length;
+
+  return (
+    <Card>
+      <CardHeader className="pb-3">
+        <CardTitle className="font-serif text-lg text-primary flex items-center gap-2">
+          <Music size={17} /> Songs Used in This Topic
+          <Badge variant="outline" className="text-xs ml-1">{totalSongs} songs</Badge>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {/* Sopanam songs */}
+        {hasSopanam && (
+          <div className="space-y-3">
+            <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Sopanam & Padams</h4>
+            {story.sopanamSongs.map((song, i) => (
+              <div key={`sop-${i}`} className="border-l-2 border-accent pl-4 space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <h4 className="font-medium text-sm text-foreground">{song.title}</h4>
+                  <Badge variant="outline" className="text-xs flex-shrink-0">{song.scene}</Badge>
+                </div>
+                <p className="text-xs text-muted-foreground leading-relaxed italic">"{song.meaning}"</p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Ashtapadis */}
+        {hasAshtapadi && (
+          <div className="space-y-3">
+            <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Ashtapadis (Gita Govinda)</h4>
+            {relatedAshtapadis.map((song) => (
+              <div key={song.id} className="border-l-2 border-amber-400 pl-4 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Sparkles size={14} className="text-amber-600" />
+                    <h4 className="font-medium text-sm text-foreground">{song.title}</h4>
+                  </div>
+                  <div className="flex gap-1">
+                    <Badge variant="outline" className="text-xs bg-amber-50 text-amber-700">{song.raga}</Badge>
+                    <Badge variant="outline" className="text-xs">{song.scene}</Badge>
+                  </div>
+                </div>
+                <p className="text-xs text-muted-foreground leading-relaxed">{song.meaning}</p>
+                <Link href={`/ashtapadi/${song.id}`}>
+                  <button className="text-xs text-primary hover:underline flex items-center gap-1">
+                    <BookOpen size={12} /> Learn this Ashtapadi
+                  </button>
+                </Link>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {!hasSopanam && !hasAshtapadi && (
+          <div className="text-center py-4">
+            <Music size={24} className="mx-auto text-muted-foreground/30 mb-2" />
+            <p className="text-sm text-muted-foreground">
+              No verified songs are currently documented for this Aattakatha.
+            </p>
+            <p className="text-xs text-muted-foreground mt-1">
+              Song associations vary by performance tradition and school.
+            </p>
+          </div>
+        )}
+      </CardContent>
+    </Card>
   );
 }

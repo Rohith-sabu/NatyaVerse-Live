@@ -1,0 +1,156 @@
+Project Update – Login, Language & Beginner-First Navigation
+
+Expand my existing KathakaliVerse AI project by redesigning the application’s startup experience and navigation.
+
+1. Login Screen (First Screen)
+
+When the application opens, the very first screen must be the Login & Registration page.
+
+The registration form should include:
+
+* Full Name
+* Place / Country
+* Date of Birth
+* Email or Mobile Number
+* Password
+* Confirm Password
+
+Language Selection
+
+The user must select their preferred language before entering the application.
+
+Supported languages:
+
+* Malayalam
+* English
+* Hindi
+* Tamil
+* Telugu
+* Kannada
+* Sanskrit
+* Japanese
+* Chinese
+* French
+* German
+* Italian
+* Spanish
+* Russian
+* Dutch
+* Swedish
+* Filipino
+
+The selected language must become the application’s default language.
+
+⸻
+
+2. Complete Language Translation
+
+After login, the following should automatically appear in the selected language:
+
+* Home Screen
+* Dashboard
+* Sidebar
+* Buttons
+* Settings
+* AI Guru
+* Lessons
+* Quizzes
+* Progress
+* Notifications
+* Menus
+* Help Section
+
+Everything should be translated consistently.
+
+For Sanskrit or Malayalam terms used in Kathakali, display:
+
+* Original script
+* Transliteration in the selected language
+* Pronunciation guide
+* Meaning
+
+This helps international learners pronounce the original words correctly while understanding their meaning.
+
+⸻
+
+3. Home Screen
+
+After login, users should not be taken to the Dashboard.
+
+Instead, the application should automatically open:
+
+🎓 Basics of Kathakali
+
+This becomes the default Home Screen for every new user.
+
+The AI Guru should welcome the learner and recommend beginning with the basics.
+
+⸻
+
+4. Sidebar
+
+The sidebar should initially contain only:
+
+* 🏠 Dashboard
+
+The Basics of Kathakali page remains the default screen.
+
+When users tap Dashboard, they can access the complete application, including:
+
+* Basics of Kathakali
+* Basic Instruments
+* Basic Costumes & Makeup
+* Practice Studio
+* Mudra Library
+* Sopanam Music
+* Ashtapati Music
+* Kathakali Topics
+* Character Academy
+* Performance Stage Academy
+* History & Heritage Academy
+* Gurukulam Academy
+* Library
+* Guru Chat
+* Achievements
+* Settings
+
+This keeps the first experience simple while allowing experienced learners to navigate anywhere.
+
+⸻
+
+5. Continue Learning
+
+Whenever users log in again, the app should:
+
+* Remember the last lesson they studied.
+* Display a Continue Learning button.
+* Restore their progress automatically.
+
+⸻
+
+6. AI Welcome Guide
+
+After the first login, the AI Guru should provide a short guided introduction explaining:
+
+* How to use the app
+* How to start learning
+* Where to find lessons
+* How progress is tracked
+* How to access advanced modules through the Dashboard
+
+The tutorial can be skipped or replayed later.
+
+⸻
+
+7. User Experience
+
+The overall flow should be:
+
+1. Login & Registration
+2. Choose Language
+3. AI Welcome
+4. Home Screen → Basics of Kathakali
+5. Learn the fundamentals
+6. Open Dashboard anytime to explore all advanced modules
+
+The design should be premium, responsive, multilingual, and welcoming for both beginners and experienced Kathakali learners worldwide.

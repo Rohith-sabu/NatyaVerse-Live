@@ -1,0 +1,141 @@
+Project Update – Basic to Advanced Kathakali Learning Path
+
+Expand my existing KathakaliVerse AI project by upgrading the Basics of Kathakali section into a complete Basic to Advanced Learning Academy.
+
+This should become the recommended learning path for every new student.
+
+⸻
+
+Sidebar
+
+Keep the menu:
+
+🎓 Basics of Kathakali
+
+When the user opens it, show the following learning levels:
+
+🌱 Level 1 – Absolute Beginner
+
+Teach:
+
+* What is Kathakali?
+* History
+* Importance
+* Stage introduction
+* Basic posture
+* Body balance
+* Eye exercises
+* Hand exercises
+* First Mudras
+* First facial expressions
+* First movements
+
+⸻
+
+🌿 Level 2 – Beginner
+
+Teach:
+
+* All 24 basic Mudras
+* Basic combinations of Mudras
+* Simple expressions
+* Basic walking
+* Basic stage movements
+* Beginner rhythm
+* Beginner dialogue (Padam practice)
+* Beginner song practice
+* Beginner quizzes
+
+⸻
+
+🌳 Level 3 – Intermediate
+
+Teach:
+
+* Mudra combinations
+* Character expressions
+* Eye coordination
+* Advanced movements
+* Small scenes
+* Character acting
+* Intermediate songs
+* Intermediate dialogues
+* AI practice sessions
+
+⸻
+
+🌟 Level 4 – Advanced
+
+Teach complete scenes from verified Kathakali Aattakathas, progressing from shorter scenes to longer ones.
+
+Examples include:
+
+* Kuchelavritham
+* Santhanagopalam
+* Nalacharitham
+* Kalyanasougandhikam
+* Kiratham
+* Dakshayagam
+* Karnasapatham
+* Keechakavadham
+
+For every scene include:
+
+* Story explanation
+* Characters
+* Complete Mudras
+* Dialogue (Padam)
+* Songs used in that scene
+* Expressions
+* Stage movements
+* AI Guru teaching
+* Practice mode
+* Video demonstration
+* Notes
+* Quiz
+
+⸻
+
+AI Learning Roadmap
+
+The AI should:
+
+* Unlock lessons in order.
+* Recommend the next lesson.
+* Track progress.
+* Prevent skipping essential beginner lessons.
+* Suggest revision when needed.
+
+⸻
+
+Graduation System
+
+After each level, conduct an assessment.
+
+Award:
+
+* Beginner Certificate
+* Intermediate Certificate
+* Advanced Certificate
+* Master Performer Certificate (after completing all advanced topics)
+
+⸻
+
+Dashboard Integration
+
+Display:
+
+* Current Learning Level
+* Continue Learning
+* Next Lesson
+* AI Recommendation
+* Learning Progress
+* Upcoming Assessment
+
+⸻
+
+User Experience
+
+The learning journey should feel like studying in a traditional Kathakali Gurukulam while using modern AI technology.
+
+Lessons should progress naturally from basic mudras and simple dialogues to complete performances of major Aattakathas such as Santhanagopalam, Kuchelavritham, and Nalacharitham, ensuring students build skills step by step rather than jumping directly into advanced topics.

@@ -1,0 +1,193 @@
+Project Update – Redesign the Entire Navigation into a Progressive Learning System
+
+Expand my existing KathakaliVerse AI project by completely redesigning the application structure into a Basic → Intermediate → Advanced learning journey.
+
+The application should not overwhelm beginners. Every user should naturally progress from the fundamentals to advanced Kathakali studies.
+
+⸻
+
+Application Flow
+
+1️⃣ Login & Registration
+
+After opening the app, users should first see:
+
+* Welcome Screen
+* Login
+* Create Account
+* Language Selection
+* User Profile Setup
+
+After login, take the user to the Dashboard.
+
+⸻
+
+2️⃣ Dashboard
+
+The Dashboard should display:
+
+* Continue Learning
+* Today’s Lesson
+* AI Guru Message
+* Learning Progress
+* Daily Practice
+* Achievements
+* Next Lesson
+* Study Streak
+
+⸻
+
+3️⃣ Beginner Academy (First Learning Section)
+
+This should be the first major section of the application.
+
+Inside Beginner Academy include:
+
+Basics of Kathakali
+
+* History
+* Origin
+* Stage
+* Costumes
+* Makeup
+* Characters
+* Performance
+
+Basic Instruments
+
+* Chenda
+* Maddalam
+* Chengila
+* Ilathalam
+* Conch
+* Singers
+
+Basic Mudras
+
+* All 24 Mudras
+* Beginner Practice
+* AI Practice
+* Quiz
+
+Basic Sopanam Music
+
+* Introduction
+* Beginner Lessons
+* Practice
+
+Basic Ashtapati Music
+
+* Introduction
+* Beginner Songs
+* Practice
+
+Basic Expressions
+
+* Eye Exercises
+* Facial Expressions
+* Navarasas
+
+Basic Dialogues
+
+* Small Padams
+* Simple Expressions
+* Short Scenes
+
+Beginner Story Lessons
+
+Students should begin with very small Kathakali lessons before moving to complete Aattakathas.
+
+⸻
+
+4️⃣ Intermediate Academy
+
+Unlock only after completing the Beginner Academy.
+
+Teach:
+
+* Mudra combinations
+* Intermediate expressions
+* Character acting
+* Rhythm
+* Medium-length scenes
+* Intermediate songs
+* AI assessments
+
+⸻
+
+5️⃣ Advanced Academy
+
+Unlock only after Intermediate completion.
+
+Teach complete Aattakathas including:
+
+* Santhanagopalam
+* Kuchelavritham
+* Nalacharitham
+* Karnasapatham
+* Kalyanasougandhikam
+* Kiratham
+* Dakshayagam
+* Keechakavadham
+* and all other verified Kathakali Aattakathas.
+
+Each topic should contain:
+
+* Complete story
+* AI narration
+* Full recorded performance (where licensed)
+* Scene-by-scene learning
+* Songs used in that topic
+* Mudras
+* Dialogues
+* Expressions
+* Practice Mode
+* Notes
+* Quiz
+* AI Assessment
+
+⸻
+
+6️⃣ Professional Learning Modules
+
+Only after the user reaches the Advanced Academy should the following premium sections become available:
+
+* Library
+* Practice Studio
+* Mudra Library
+* Sopanam Music
+* Ashtapati Music
+* Character Academy
+* Costume & Makeup Academy
+* Musical Instruments Academy
+* Rasa & Expression Academy
+* Performance Stage Academy
+* Kathakali History & Heritage Academy
+* Kathakali Gurukulam Academy
+* AI Research Center
+* Competitions
+* Guru Chat
+* Achievements
+
+⸻
+
+Learning Rules
+
+* Beginners should not see advanced lessons immediately.
+* Complete Beginner Academy before Intermediate unlocks.
+* Complete Intermediate before Advanced unlocks.
+* Complete Advanced before Professional Modules unlock.
+* AI Guru should guide users through every stage.
+* Progress should be saved automatically.
+* Users can review completed lessons at any time.
+* Display a clear progress bar showing the learner’s journey from Beginner to Professional.
+
+⸻
+
+User Interface
+
+The application should present a clear learning journey:
+
+Login → Dashboard → Beginner Academy → Intermediate Academy → Advanced Academy → Professional Modules
+
+This structured flow should make KathakaliVerse AI feel like a real digital Gurukulam, where every student builds a strong foundation before accessing advanced content.

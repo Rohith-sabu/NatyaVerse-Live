@@ -1,0 +1,131 @@
+Project Update – Add “Basic Instruments” Section
+
+Expand my existing KathakaliVerse AI project.
+
+Sidebar Update
+
+Update the sidebar to:
+
+* 📚 Library
+* 🏠 Dashboard
+* 🎓 Basics of Kathakali
+* 🥁 Basic Instruments ⭐ (New Menu)
+* 🎭 Practice Studio
+* ✋ Mudra Library
+* 🎼 Sopanam Music
+* 🎶 Ashtapati Music
+* 🤖 Guru Chat
+* 🏆 Achievements
+
+The new Basic Instruments menu must appear directly below “Basics of Kathakali”.
+
+⸻
+
+Inside Basic Instruments
+
+Create beautiful learning cards for every important instrument used in Kathakali.
+
+Include:
+
+* 🥁 Chenda
+* 🥁 Maddalam
+* 🔔 Chengila
+* 🥁 Ilathalam
+* 📯 Shankh (Conch)
+* 🎤 Singer (Ponani)
+* 🎤 Supporting Singer (Sinkidi)
+
+⸻
+
+Every Instrument Page
+
+Every instrument should contain:
+
+* Instrument Name
+* Malayalam Name
+* History
+* Importance in Kathakali
+* How it is played
+* Materials used
+* Sound demonstration
+* High-quality images
+* 3D rotating model
+* AI explanation
+* Beginner lesson
+* Advanced lesson
+* Video demonstration
+* Related performances
+* Related Kathakali topics
+* Quiz
+* Notes
+* Bookmark
+* Learning Progress
+
+⸻
+
+AI Instrument Guru
+
+Create a dedicated AI Guru that teaches:
+
+* Instrument history
+* Playing techniques
+* Traditional usage
+* Performance timing
+* Role in Kathakali orchestra
+
+The AI Guru should answer student questions and recommend related lessons.
+
+⸻
+
+Instrument Sound Studio
+
+Allow users to:
+
+* Listen to each instrument individually
+* Compare sounds
+* Learn when each instrument is used
+* Slow down playback for learning
+* Repeat audio
+* Save favourite instruments
+
+⸻
+
+Instrument Quiz
+
+Create quizzes including:
+
+* Guess the Instrument
+* Match the Instrument to its Sound
+* Instrument Identification
+* Role in Kathakali Orchestra
+* Beginner Test
+* Advanced Test
+
+⸻
+
+Dashboard Integration
+
+Show:
+
+* 🥁 Instrument of the Day
+* Continue Instrument Learning
+* Instrument Quiz
+* AI Recommendation
+* Learning Progress
+
+⸻
+
+User Interface
+
+The Basic Instruments section should feature:
+
+* Kerala-inspired premium design
+* Beautiful icons
+* Smooth animations
+* Responsive layouts
+* AI voice guidance
+* Multilingual support
+* Fast loading
+* Offline access for downloaded educational content
+
+This section should serve as the beginner’s introduction to the musical instruments of Kathakali and prepare learners for the Music Academy and full performance training.

@@ -1,0 +1,103 @@
+Project Update – Smart Learning Flow & Dashboard Navigation
+
+Redesign the navigation flow of the existing KathakaliVerse AI project to provide a guided learning experience for new users while keeping all advanced features accessible.
+
+First Login Experience
+
+When a user logs in for the very first time:
+
+* Display a welcome message from the AI Guru.
+* Introduce the learning journey.
+* Automatically open the Basics of Kathakali section.
+* Explain that beginners are recommended to complete the basic lessons first.
+
+This should become the default first screen for new users.
+
+⸻
+
+Basics of Kathakali (Recommended Starting Point)
+
+The Basics section should contain:
+
+* Introduction to Kathakali
+* Basic Instruments
+* Basic Mudras
+* Basic Expressions
+* Basic Costumes & Makeup
+* Basic Sopanam Music
+* Basic Ashtapati Music
+* Basic Dialogues
+* Beginner Story Lessons
+* Beginner Quizzes
+
+Display a progress bar and lesson completion status.
+
+⸻
+
+Dashboard Access
+
+The Dashboard should always remain available through the sidebar.
+
+When users open the Dashboard, they should see all major modules and special features, including:
+
+* Library
+* Practice Studio
+* Mudra Library
+* Sopanam Music
+* Ashtapati Music
+* Character Academy
+* Costume & Makeup Academy
+* Musical Instruments Academy
+* Rasa & Expression Academy
+* Performance Stage Academy
+* History & Heritage Academy
+* Gurukulam Academy
+* Competitions
+* AI Guru Chat
+* Achievements
+* Certificates
+* Settings
+
+Users are free to open any module from the Dashboard at any time.
+
+⸻
+
+AI Recommendation System
+
+Even if a beginner opens an advanced module, the AI Guru should politely recommend:
+
+“It is recommended to complete the Basics of Kathakali first for the best learning experience.”
+
+Allow the user to continue if they choose.
+
+⸻
+
+Home Button
+
+Add a Home button that always returns users to the Dashboard.
+
+⸻
+
+Continue Learning
+
+Display a prominent Continue Learning button on the Dashboard that takes the user back to the exact lesson they were studying.
+
+⸻
+
+Learning Progress
+
+Show:
+
+* Current Learning Level
+* Lessons Completed
+* Beginner Progress
+* Intermediate Progress
+* Advanced Progress
+* Daily Streak
+* AI Recommendations
+
+⸻
+
+User Experience
+
+The app should guide every new learner through the Basics of Kathakali first, while still allowing experienced learners to explore the complete platform through the Dashboard. This creates a welcoming experience for beginners without restricting access to advanced learning resources.
