@@ -1,0 +1,195 @@
+Project Update – Add Premium Ashtapati Music Module
+
+Expand my existing KathakaliVerse AI project by creating a brand-new module called Ashtapati Music without removing or modifying any existing features.
+
+The new module should be fully integrated into the application’s navigation, Library, AI learning system, and overall user experience.
+
+⸻
+
+Sidebar Navigation Update
+
+Update the left sidebar navigation from:
+
+* Library
+* Dashboard
+* Practice Studio
+* Mudra Library
+* Sopanam Music
+* Guru Chat
+* Achievements
+
+To:
+
+* 📚 Library
+* 🏠 Dashboard
+* 🎭 Practice Studio
+* ✋ Mudra Library
+* 🎼 Sopanam Music
+* 🎶 Ashtapati Music (New Premium Module)
+* 🤖 Guru Chat
+* 🏆 Achievements
+
+The Ashtapati Music menu must appear immediately below Sopanam Music.
+
+It should use:
+
+* Premium icon
+* Same font style
+* Same spacing
+* Same hover animation
+* Same active-state animation
+* Same sidebar design language
+* Responsive layout
+* Smooth transitions
+
+The new menu must look like it has always been part of the application.
+
+⸻
+
+Library Page Update
+
+Update the Library page.
+
+Currently it contains:
+
+* Kathakali Stories
+* Sopanam Music
+
+Update it to:
+
+* Kathakali Stories
+* Sopanam Music
+* Ashtapati Music
+
+The three tabs should have identical styling and support smooth switching between sections.
+
+⸻
+
+Create Complete Ashtapati Music Library
+
+Create a premium Ashtapati Library.
+
+Include:
+
+* Search
+* Smart Search
+* Voice Search
+* Filters
+* Categories
+* Alphabetical Order
+* Recently Viewed
+* Recently Added
+* Most Popular
+* Bookmarks
+* Favorites
+* AI Recommendations
+
+⸻
+
+Every Ashtapati Page Must Include
+
+* Song title
+* Opening line
+* Meaning
+* Word-by-word meaning
+* Pronunciation
+* Translation
+* Scene
+* Character
+* Related Kathakali Topic (Aattakatha), where applicable
+* Raga
+* Tala
+* Rasa
+* Musical explanation
+* Dramatic explanation
+* Related Mudras
+* Related Characters
+* AI explanation
+* AI Guru teaching
+* AI pronunciation trainer
+* AI rhythm trainer
+* AI quiz
+* Practice mode
+* Learning progress
+* Bookmark
+* Notes
+* Favorites
+* Licensed audio player where available
+
+⸻
+
+AI Ashtapati Guru
+
+Create a dedicated AI Guru for Ashtapati learning.
+
+The AI Guru should:
+
+* Teach line by line
+* Explain pronunciation
+* Explain meaning
+* Explain dramatic context
+* Teach rhythm
+* Explain Raga
+* Explain Tala
+* Generate practice exercises
+* Conduct quizzes
+* Track progress
+
+⸻
+
+AI Practice Studio
+
+Allow learners to:
+
+* Listen to the original reference recording (where licensed)
+* Record their own singing
+* Compare with reference
+* Receive AI pronunciation analysis
+* Receive rhythm analysis
+* Receive improvement suggestions
+* Save recordings
+* Build a practice history
+
+⸻
+
+Integration with Kathakali Topics
+
+Inside every Kathakali Topic (Aattakatha), create a section called:
+
+Songs Used in This Topic
+
+Display all verified songs associated with that topic.
+
+Example:
+
+Kuchelavritham
+
+Songs Used:
+
+* Ajita Hare Jaya
+* (Additional verified songs where applicable)
+
+Each song should open directly to its detailed learning page in the Ashtapati Music module.
+
+Do not create fictional song-to-topic mappings. If a song’s association is uncertain or varies by tradition, indicate that clearly.
+
+⸻
+
+User Experience
+
+Maintain the premium visual style already used throughout KathakaliVerse AI.
+
+Ensure:
+
+* Smooth animations
+* Responsive design
+* Fast loading
+* Beautiful cards
+* Premium typography
+* Elegant transitions
+* Consistent icons
+* High accessibility
+* Multilingual support
+* Seamless AI integration
+
+The new Ashtapati Music module must feel like a native part of the application and integrate perfectly with the Library, AI Guru, Practice Studio, and Kathakali Topics.

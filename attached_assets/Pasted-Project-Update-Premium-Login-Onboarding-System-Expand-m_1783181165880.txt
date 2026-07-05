@@ -1,0 +1,135 @@
+Project Update – Premium Login & Onboarding System
+
+Expand my existing KathakaliVerse AI project by creating a beautiful, secure, and modern Login & Onboarding System. This should be the first screen users see when opening the app.
+
+Welcome Screen
+
+Create a premium welcome screen featuring:
+
+* Kathakali-inspired background artwork
+* App logo and name
+* Short welcome message
+* “Get Started” button
+* “Login” button
+* “Create Account” button
+
+Use smooth animations and a premium UI.
+
+⸻
+
+Create Account
+
+When a new user signs up, collect the following information:
+
+* Full Name
+* Place
+* Date of Birth
+* Email Address
+* Password
+* Confirm Password
+* Preferred Language
+
+Supported languages:
+
+* Malayalam
+* English
+* Hindi
+* Tamil
+* Telugu
+* Kannada
+* Sanskrit
+* Japanese
+* Chinese
+* French
+* German
+* Italian
+* Spanish
+* Dutch
+* Russian
+* Swedish
+* Filipino
+
+When a language is selected, the entire app interface should automatically appear in that language. Sanskrit and Malayalam terms should retain their original pronunciation while showing transliteration and translated explanations.
+
+⸻
+
+Login
+
+Create a secure login page with:
+
+* Email Address
+* Password
+* Show/Hide Password
+* Remember Me
+* Forgot Password
+* Login button
+
+If login is successful, take the user directly to the personalized dashboard.
+
+⸻
+
+Forgot Password
+
+Allow users to securely reset their password through their registered email.
+
+⸻
+
+User Dashboard
+
+After login, display:
+
+* Welcome message with the user’s name
+* Continue Learning
+* Daily AI Lesson
+* Daily Mudra
+* Daily Story
+* Daily Ashtapadi
+* Learning Progress
+* Achievements
+* Bookmarks
+* Notes
+* Competitions
+* AI Guru
+* Profile
+* Settings
+
+⸻
+
+Profile
+
+Allow users to:
+
+* Edit their name
+* Edit their place
+* Change date of birth
+* Change language
+* Change password
+* Upload a profile picture or avatar
+* View learning statistics
+* View certificates and achievements
+
+⸻
+
+Settings
+
+Provide:
+
+* Language selection
+* Light/Dark mode
+* Notification settings
+* Privacy settings
+* Data synchronization preferences
+* Accessibility options
+* Logout
+
+⸻
+
+Security
+
+Implement secure authentication, encrypted password storage, session management, and appropriate input validation.
+
+⸻
+
+User Experience
+
+The login and onboarding system should be visually attractive, responsive, smooth, accessible, and fully integrated with the rest of the KathakaliVerse AI platform.

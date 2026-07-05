@@ -211,7 +211,7 @@ function StoriesTab() {
           { label: "Stories",   value: stories.length, color: "text-primary" },
           { label: "Characters", value: "100+",          color: "text-amber-600" },
           { label: "Songs",     value: allSongs.length,  color: "text-rose-600" },
-          { label: "Mudras",    value: 12,               color: "text-emerald-600" },
+          { label: "Ashtapadis", value: 8,               color: "text-purple-600" },
         ].map((s) => (
           <div key={s.label} className="bg-card border border-border rounded-lg p-3 text-center">
             <p className={`text-xl font-bold font-serif ${s.color}`}>{s.value}</p>

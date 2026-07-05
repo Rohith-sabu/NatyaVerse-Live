@@ -11,6 +11,8 @@ import PracticeStudio from "@/pages/PracticeStudio";
 import MudraLibrary from "@/pages/MudraLibrary";
 import MudraDetail from "@/pages/MudraDetail";
 import SopanamLibrary from "@/pages/SopanamLibrary";
+import AshtapadiAcademy from "@/pages/AshtapadiAcademy";
+import AshtapadiDetail from "@/pages/AshtapadiDetail";
 import TeacherChat from "@/pages/TeacherChat";
 import Achievements from "@/pages/Achievements";
 import Profile from "@/pages/Profile";
@@ -68,6 +70,8 @@ function Router() {
             <Route path="/library" component={MudraLibrary} />
             <Route path="/mudra/:id" component={MudraDetail} />
             <Route path="/sopanam" component={SopanamLibrary} />
+            <Route path="/ashtapadi" component={AshtapadiAcademy} />
+            <Route path="/ashtapadi/:id" component={AshtapadiDetail} />
             <Route path="/teacher" component={TeacherChat} />
             <Route path="/achievements" component={Achievements} />
             <Route path="/profile" component={Profile} />
