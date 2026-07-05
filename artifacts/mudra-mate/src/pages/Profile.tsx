@@ -7,8 +7,12 @@ import { User, Flame, Clock, Target, TrendingUp, LogOut } from "lucide-react";
 import { useAuth } from "@workspace/replit-auth-web";
 import { fetchStats, fetchSessions, type UserStats, type PracticeSession } from "@/lib/api";
 
-export default function Profile() {
-  const { user, isAuthenticated, login, logout } = useAuth();
+interface ProfileProps {
+  onLoginClick?: () => void;
+}
+
+export default function Profile({ onLoginClick }: ProfileProps) {
+  const { user, isAuthenticated, logout } = useAuth();
   const [stats, setStats] = useState<UserStats | null>(null);
   const [sessions, setSessions] = useState<PracticeSession[]>([]);
   const [loading, setLoading] = useState(true);
@@ -31,7 +35,7 @@ export default function Profile() {
             <h2 className="font-serif text-2xl font-bold text-primary mb-2">Your Profile</h2>
             <p className="text-muted-foreground mb-6">Sign in to track your progress and practice history.</p>
             <button
-              onClick={login}
+              onClick={onLoginClick}
               className="inline-flex items-center justify-center rounded-md bg-primary text-primary-foreground px-8 py-3 font-medium hover:bg-primary/90 transition-colors"
             >
               Log In

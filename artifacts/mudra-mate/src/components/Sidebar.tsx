@@ -6,11 +6,12 @@ import { fetchStats } from "@/lib/api";
 
 interface SidebarProps {
   onNavigate?: () => void;
+  onLoginClick?: () => void;
 }
 
-export function Sidebar({ onNavigate }: SidebarProps) {
+export function Sidebar({ onNavigate, onLoginClick }: SidebarProps) {
   const [location] = useLocation();
-  const { isAuthenticated, user, login } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   const [streak, setStreak] = useState<number | null>(null);
   const fetchedForRef = useRef<boolean | null>(null);
 
@@ -97,7 +98,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
           </Link>
         ) : (
           <button
-            onClick={() => { login(); onNavigate?.(); }}
+            onClick={() => { onLoginClick?.(); onNavigate?.(); }}
             className="w-full flex items-center gap-3 px-4 py-2.5 rounded-md text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
           >
             <User size={17} />
