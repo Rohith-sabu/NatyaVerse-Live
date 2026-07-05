@@ -68,6 +68,26 @@ const KEYWORD_RESPONSES: Array<{ keywords: string[]; response: string }> = [
     response: "Kathakali originated in Kerala, India, in the 17th century, drawing from earlier traditions like Krishnanattam and Koodiyattam. The mudra system codified in the Hastalakshanadeepika text describes 24 fundamental hand gestures. These gestures encode an entire symbolic language that has been preserved across generations of artists.",
   },
   {
+    keywords: ["ashtapadi", "ashtapati", "gita govinda", "jayadeva", "lalita", "chandana", "nindati", "viharati", "mugdhe", "yahi", "pasyati", "haririha"],
+    response: "Ashtapadis are the 24 lyrical verses from Jayadeva's Gita Govinda (12th century). In Kathakali, selected verses are sung as Kritis during key emotional scenes. Each Ashtapadi carries a specific rasa (emotion) and is matched to a particular raga and tala. For example, 'Lalita Lavanga Lata' is sung in Surutti raga for Nala's introduction, while 'Chandana Charchita' in Kalyani raga captures the joy of divine love. Ask me about any specific Ashtapadi and I will explain its meaning, scene context, and mudra connections.",
+  },
+  {
+    keywords: ["sopanam", "sopanam music", "padam", "kerala music", "temple music"],
+    response: "Sopanam is the traditional temple music of Kerala, sung in the sanctum sanctorum (sopanam = steps leading to the shrine). In Kathakali, Sopanam songs (also called Padams) set the emotional tone for each scene. They are typically sung in classical ragas like Bhairavi, Kalyani, and Todi. The interplay between the vocalist (Ponnani) and percussionists creates the rhythmic foundation that guides the performer's mudras and movements.",
+  },
+  {
+    keywords: ["raga", "tala", "melody", "rhythm", "scale"],
+    response: "In Kathakali music, raga is the melodic framework and tala is the rhythmic cycle. Each scene uses a specific raga to match its emotional mood — Bhairavi for devotion, Kalyani for joy, Todi for sorrow. The tala (like Adi, Roopaka, or Misra Chapu) provides the rhythmic structure that the percussion follows. Understanding raga-tala relationships deepens your appreciation of how music drives the narrative and emotional arc.",
+  },
+  {
+    keywords: ["costume", "vesha", "makeup", "chutti", "pacha", "kathi", "thaadi", "kari", "minukku"],
+    response: "Kathakali costumes (vesha) and makeup (chutti) are elaborate and symbolic. Pacha (green face) signifies noble heroes. Kathi (red and black knife patterns) represents anti-heroes. Thaadi (bearded) includes red, black, and white beard types for warriors and demons. Kari (black) is for female demons. Minukku (polished, natural tones) is for female characters and sages. The rice-paste chutti frame takes 2-3 hours to apply and helps the audience instantly identify each character.",
+  },
+  {
+    keywords: ["nalacharitham", "nala", "damayanthi", "nalacharitham day"],
+    response: "Nalacharitham by Unnayi Warrier is the greatest literary masterpiece in Kathakali — a four-day performance covering the love story of Nala and Damayanthi from the Mahabharata. Day 1 introduces Nala's love, Day 2 their divine meeting, Day 3 the separation through Kali's curse, and Day 4 the reunion. It uses Ashtapadis like 'Lalita Lavanga Lata' (Surutti) and 'Chandana Charchita' (Kalyani) to express the emotional depth of each scene.",
+  },
+  {
     keywords: ["finger", "alignment", "position", "placement"],
     response: "Finger alignment is everything. Each joint of each finger must be consciously placed. Do not let any finger collapse or drift. I recommend practicing in front of a mirror first — see exactly where your fingers fall. Then close your eyes and feel the alignment through sensation alone. That is when true understanding begins.",
   },

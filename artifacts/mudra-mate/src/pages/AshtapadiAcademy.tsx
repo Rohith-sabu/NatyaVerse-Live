@@ -31,14 +31,18 @@ export default function AshtapadiAcademy() {
 
   const filtered = useMemo(() => {
     return ashtapadiSongs.filter((song) => {
+      const s = search.toLowerCase();
       const matchesSearch =
         !search ||
-        song.title.toLowerCase().includes(search.toLowerCase()) ||
-        song.openingLine.toLowerCase().includes(search.toLowerCase()) ||
-        song.aattakatha.toLowerCase().includes(search.toLowerCase()) ||
-        song.character.toLowerCase().includes(search.toLowerCase()) ||
-        song.raga.toLowerCase().includes(search.toLowerCase()) ||
-        song.meaning.toLowerCase().includes(search.toLowerCase()) ||
+        song.title.toLowerCase().includes(s) ||
+        song.openingLine.toLowerCase().includes(s) ||
+        song.aattakatha.toLowerCase().includes(s) ||
+        song.character.toLowerCase().includes(s) ||
+        song.raga.toLowerCase().includes(s) ||
+        song.tala.toLowerCase().includes(s) ||
+        song.composer.toLowerCase().includes(s) ||
+        song.difficulty.toLowerCase().includes(s) ||
+        song.meaning.toLowerCase().includes(s) ||
         song.sanskrit.includes(search);
       const matchesA = !filters.aattakatha || song.aattakatha === filters.aattakatha;
       const matchesR = !filters.raga || song.raga === filters.raga;
@@ -89,7 +93,7 @@ export default function AshtapadiAcademy() {
           <div className="relative flex-1">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <Input
-              placeholder="Search by title, opening line, character, raga, or meaning..."
+              placeholder="Search by title, first line, story, character, raga, tala, composer, or difficulty..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="pl-9 bg-card"

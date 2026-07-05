@@ -1,0 +1,222 @@
+🎭 NatyaVerse – Phase 2 Refinement & Professional Enhancement
+
+Official Brand
+
+NatyaVerse
+
+Where Tradition Meets Intelligent Learning.
+
+⸻
+
+Continue Development
+
+Continue developing the existing NatyaVerse project from the current checkpoint.
+
+Do not remove, redesign, or overwrite any existing features. Preserve all completed work and build on top of it.
+
+⸻
+
+1. Update Branding
+
+Replace every occurrence of:
+
+Kathakali Learning
+
+with
+
+🎭 NatyaVerse
+
+Where Tradition Meets Intelligent Learning.
+
+Update this across:
+
+* Sidebar
+* Login Screen
+* Splash Screen
+* Browser Title
+* About Page
+* Dashboard
+* Website Header
+* Footer
+* Metadata
+* PWA Manifest
+
+⸻
+
+2. First User Experience
+
+After a successful login:
+
+The learner should automatically enter the Basics of Kathakali page.
+
+This should become the default Home Screen.
+
+The Dashboard should remain available from the sidebar.
+
+⸻
+
+3. Beginner Learning Journey
+
+Expand the Basics module into a complete learning path.
+
+Include:
+
+Kathakali Fundamentals
+
+* History
+* Origin
+* Evolution
+* Performance Structure
+* Stage Layout
+* Temple Tradition
+
+Basic Mudras
+
+* Step-by-step lessons
+* Animated demonstrations
+* Practice exercises
+* Beginner quizzes
+
+Basic Expressions
+
+* Navarasas
+* Facial movements
+* Eye exercises
+
+Basic Dialogues
+
+* Pronunciation
+* Meaning
+* Audio practice
+
+Basic Costumes
+
+* Character introductions
+* Makeup basics
+* Costume identification
+
+⸻
+
+4. Character Academy
+
+Create detailed learning pages for:
+
+* Pacha
+* Kathi
+* Thadi
+* Kari
+* Minukku
+
+Each page should include:
+
+* Introduction
+* Makeup
+* Costume
+* Personality
+* Famous Characters
+* Sample Performances
+* Quiz
+
+⸻
+
+5. Instruments Academy
+
+Create a new learning section featuring:
+
+* Chenda
+* Maddalam
+* Chengila
+* Ilathalam
+* Shankh
+
+Each lesson should include:
+
+* Instrument history
+* Usage in Kathakali
+* Audio samples
+* Interactive learning
+
+⸻
+
+6. Performance Explorer
+
+Create an advanced performance library.
+
+Users should browse by:
+
+* Story
+* Character
+* Performer
+* Raga
+* Tala
+* Difficulty
+* Duration
+
+⸻
+
+7. My Digital Gurukulam
+
+Expand this section with:
+
+* Learning Calendar
+* Progress Graphs
+* AI Feedback
+* Practice History
+* Certificates
+* Personal Notes
+* Favorite Lessons
+
+⸻
+
+8. AI Guru Improvements
+
+Upgrade the AI Guru to provide:
+
+* Daily lessons
+* Weekly learning plans
+* Personalized recommendations
+* Revision reminders
+* Motivation messages
+* Quiz explanations
+
+⸻
+
+9. Quality Improvements
+
+Improve:
+
+* Smooth page transitions
+* Responsive layouts
+* Faster loading
+* Better typography
+* Better icons
+* Better spacing
+* Accessibility
+* Error handling
+
+⸻
+
+10. Testing
+
+Before finishing this phase:
+
+* Verify all navigation works.
+* Verify login works.
+* Verify mobile compatibility.
+* Verify tablet compatibility.
+* Verify desktop compatibility.
+* Fix any critical bugs.
+
+⸻
+
+Final Instruction
+
+Continue automatically from the current project checkpoint. Do not ask to restart the project. Preserve all previous work, improve the existing implementation, and maintain a professional, production-ready quality throughout.
+
+Official Brand
+
+🎭 NatyaVerse
+
+Where Tradition Meets Intelligent Learning.
+
+Explore • Learn • Practice • Perform • Master

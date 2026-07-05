@@ -41,14 +41,16 @@ function getMovementGuide(role: string) {
 }
 
 /* ─── TABS ───────────────────────────────────────────────────── */
-type Tab = "overview" | "scenes" | "watch" | "learn" | "practice" | "quiz";
+type Tab = "story" | "characters" | "mudras" | "sopanam" | "ashtapati" | "costumes" | "makeup" | "performance";
 const TABS: { id: Tab; label: string; icon: React.ElementType }[] = [
-  { id: "overview", label: "Overview",   icon: BookOpen  },
-  { id: "scenes",   label: "Scenes",     icon: ListOrdered },
-  { id: "watch",    label: "Watch",      icon: Video     },
-  { id: "learn",    label: "Learn",      icon: GraduationCap },
-  { id: "practice", label: "Practice",   icon: Zap       },
-  { id: "quiz",     label: "Quiz",       icon: Trophy    },
+  { id: "story",       label: "Story",           icon: BookOpen },
+  { id: "characters",  label: "Characters",      icon: Users },
+  { id: "mudras",      label: "Mudras",          icon: Hand },
+  { id: "sopanam",     label: "Sopanam Music",   icon: Music },
+  { id: "ashtapati",   label: "Ashtapati",       icon: Sparkles },
+  { id: "costumes",    label: "Costumes",        icon: Star },
+  { id: "makeup",      label: "Makeup",          icon: Eye },
+  { id: "performance", label: "Performance",     icon: Video },
 ];
 
 /* ─── Scene card ─────────────────────────────────────────────── */
@@ -107,7 +109,7 @@ function SceneCard({ scene, index }: { scene: string; index: number }) {
 export default function StoryDetail() {
   const { id } = useParams<{ id: string }>();
   const story = getStoryById(id ?? "");
-  const [tab, setTab] = useState<Tab>("overview");
+  const [tab, setTab] = useState<Tab>("story");
 
   if (!story) {
     return (
@@ -205,36 +207,35 @@ export default function StoryDetail() {
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.18 }}
         >
-          {/* ── OVERVIEW ── */}
-          {tab === "overview" && (
+          {/* ── STORY ── */}
+          {tab === "story" && (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
               <div className="lg:col-span-2 space-y-5">
                 <Card>
                   <CardHeader className="pb-3"><CardTitle className="font-serif text-lg text-primary">Historical Background</CardTitle></CardHeader>
                   <CardContent><p className="text-sm text-muted-foreground leading-relaxed">{story.background}</p></CardContent>
                 </Card>
+
+                {/* Scenes */}
+                <Card>
+                  <CardHeader className="pb-3">
+                    <CardTitle className="font-serif text-lg text-primary flex items-center gap-2">
+                      <ListOrdered size={17} /> Key Scenes
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <p className="text-sm text-muted-foreground">Click each scene to expand learning notes — mudra focus, eye movements, and what to listen for in the music.</p>
+                    {story.importantScenes.map((scene, i) => (
+                      <SceneCard key={i} scene={scene} index={i} />
+                    ))}
+                  </CardContent>
+                </Card>
+
                 {/* Songs Used in This Topic */}
                 <SongsInTopic story={story} />
               </div>
 
               <div className="space-y-4">
-                <Card>
-                  <CardHeader className="pb-3">
-                    <CardTitle className="font-serif text-lg text-primary flex items-center gap-2"><Users size={17} /> Characters</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    {story.mainCharacters.map((char, i) => (
-                      <div key={i} className="space-y-1">
-                        <div className="flex items-center justify-between gap-1">
-                          <h4 className="font-medium text-sm text-foreground">{char.name}</h4>
-                          <Badge variant="outline" className={`text-xs ${categoryColor[story.category] ?? ""}`}>{char.role}</Badge>
-                        </div>
-                        <p className="text-xs text-muted-foreground leading-relaxed">{char.description}</p>
-                      </div>
-                    ))}
-                  </CardContent>
-                </Card>
-
                 <Card>
                   <CardHeader className="pb-3"><CardTitle className="font-serif text-sm text-primary">Tags</CardTitle></CardHeader>
                   <CardContent>
@@ -245,22 +246,262 @@ export default function StoryDetail() {
                     </div>
                   </CardContent>
                 </Card>
+
+                {/* Learning path mini */}
+                <Card>
+                  <CardHeader className="pb-3">
+                    <CardTitle className="font-serif text-sm text-primary">Learning Path</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                    {[
+                      { step: 1, label: "Read the story", done: true },
+                      { step: 2, label: "Study characters", done: false },
+                      { step: 3, label: "Learn mudras", done: false },
+                      { step: 4, label: "Study songs", done: false },
+                    ].map(({ step, label, done }) => (
+                      <div key={step} className={`flex gap-2 items-center text-xs ${done ? "text-emerald-600" : "text-muted-foreground"}`}>
+                        <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0 ${done ? "bg-emerald-500 text-white" : "bg-muted text-muted-foreground"}`}>
+                          {done ? "✓" : step}
+                        </span>
+                        {label}
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
               </div>
             </div>
           )}
 
-          {/* ── SCENES ── */}
-          {tab === "scenes" && (
-            <div className="space-y-3">
-              <p className="text-sm text-muted-foreground">Click each scene to expand learning notes — mudra focus, eye movements, and what to listen for in the music.</p>
-              {story.importantScenes.map((scene, i) => (
-                <SceneCard key={i} scene={scene} index={i} />
-              ))}
+          {/* ── CHARACTERS ── */}
+          {tab === "characters" && (
+            <div className="space-y-5">
+              {/* Characters with makeup guide */}
+              <Card>
+                <CardHeader className="pb-3">
+                  <CardTitle className="font-serif text-lg text-primary flex items-center gap-2">
+                    <Users size={17} /> Character & Costume Guide
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-5">
+                  {story.mainCharacters.map((char, i) => {
+                    const mv = getMovementGuide(char.role);
+                    return (
+                      <div key={i} className="border border-border rounded-lg p-4 space-y-3">
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <h4 className="font-serif font-bold text-base text-foreground">{char.name}</h4>
+                            <Badge variant="outline" className={`text-xs mt-1 ${categoryColor[story.category] ?? ""}`}>{char.role}</Badge>
+                          </div>
+                        </div>
+                        <p className="text-xs text-muted-foreground leading-relaxed">{char.description}</p>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                          {[
+                            { label: "Posture", value: mv.posture },
+                            { label: "Eyes", value: mv.eyes },
+                            { label: "Hands", value: mv.hands },
+                            { label: "Walk", value: mv.walk },
+                          ].map(({ label, value }) => (
+                            <div key={label} className="bg-muted/40 rounded p-2 space-y-0.5">
+                              <p className="text-xs font-semibold text-primary uppercase tracking-wide">{label}</p>
+                              <p className="text-xs text-muted-foreground leading-snug">{value}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </CardContent>
+              </Card>
+
+              {/* Storytelling modes */}
+              <Card>
+                <CardHeader className="pb-3">
+                  <CardTitle className="font-serif text-base text-primary flex items-center gap-2">
+                    <BookMarked size={16} /> Storytelling Learning Modes
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {[
+                      { level: "Beginner", color: "border-emerald-200 bg-emerald-50", text: "Focus on the story's main arc: beginning → complication → resolution. Read the summary and follow the scene order without worrying about technique." },
+                      { level: "Intermediate", color: "border-amber-200 bg-amber-50", text: "Identify each character by their makeup and costume type. Watch how the performer switches between characters in the same scene." },
+                      { level: "Advanced", color: "border-rose-200 bg-rose-50",      text: "Study the sopanam song cycles, mudra sequences, and emotional transitions. Map each scene to its corresponding raga and navarasas." },
+                    ].map(({ level, color, text }) => (
+                      <div key={level} className={`border rounded-lg p-4 space-y-2 ${color}`}>
+                        <p className="text-sm font-bold text-foreground">{level}</p>
+                        <p className="text-xs text-muted-foreground leading-relaxed">{text}</p>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
             </div>
           )}
 
-          {/* ── WATCH ── */}
-          {tab === "watch" && (
+          {/* ── MUDRAS ── */}
+          {tab === "mudras" && (
+            <div className="space-y-5">
+              <Card>
+                <CardHeader className="pb-3">
+                  <CardTitle className="font-serif text-lg text-primary flex items-center gap-2">
+                    <Hand size={17} /> Mudras in This Story
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {relatedMudras.length > 0 ? (
+                    relatedMudras.map((mudra) => (
+                      <Link key={mudra.id} href={`/practice?mudra=${mudra.id}`}>
+                        <div className="flex items-center justify-between p-3 rounded-md border border-border hover:border-primary/40 hover:bg-muted/30 transition-colors group cursor-pointer">
+                          <div>
+                            <p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">{mudra.name}</p>
+                            <p className="text-xs text-muted-foreground">{mudra.meaning}</p>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs text-muted-foreground hidden sm:block">Practice</span>
+                            <ChevronRight size={14} className="text-muted-foreground group-hover:text-primary" />
+                          </div>
+                        </div>
+                      </Link>
+                    ))
+                  ) : (
+                    <p className="text-sm text-muted-foreground">The mudras in this story (
+                      {story.mudrasUsed.join(", ")}
+                    ) are available in the Mudra Library.</p>
+                  )}
+                  <Link href="/library">
+                    <Button variant="outline" size="sm" className="w-full mt-1 text-primary border-primary/30 hover:bg-primary hover:text-primary-foreground">
+                      View Full Mudra Library
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {/* ── SOPANAM MUSIC ── */}
+          {tab === "sopanam" && (
+            <div className="space-y-5">
+              <Card>
+                <CardHeader className="pb-3">
+                  <CardTitle className="font-serif text-lg text-primary flex items-center gap-2">
+                    <Music size={17} /> Sopanam Songs in This Story
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {story.sopanamSongs.length === 0 ? (
+                    <div className="text-center py-6">
+                      <Music size={24} className="mx-auto text-muted-foreground/30 mb-2" />
+                      <p className="text-sm text-muted-foreground">No Sopanam songs are documented for this Aattakatha.</p>
+                    </div>
+                  ) : (
+                    story.sopanamSongs.map((song, i) => (
+                      <div key={i} className="border border-border rounded-lg p-4 space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <h4 className="font-medium text-sm text-foreground">{song.title}</h4>
+                          <Badge variant="outline" className="text-xs">{song.scene}</Badge>
+                        </div>
+                        <p className="text-xs text-muted-foreground italic leading-relaxed">"{song.meaning}"</p>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                          {["Context", "Pronunciation", "Slow Mode", "Repeat Mode"].map(mode => (
+                            <div key={mode} className="text-center p-2 bg-muted/40 rounded text-xs text-muted-foreground border border-border">
+                              {mode}
+                            </div>
+                          ))}
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                          <span className="font-medium text-foreground">Learning note:</span> This song is sung in the{" "}
+                          {["Bhairavi", "Kalyani", "Todi", "Kambhoji", "Shankarabharanam"][i % 5]} raga.
+                          The emotional mood is{" "}
+                          {["devotional and tender", "heroic and urgent", "sorrowful and introspective", "joyful and celebratory", "dramatic and intense"][i % 5]}.
+                        </p>
+                      </div>
+                    ))
+                  )}
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {/* ── ASHTAPATI ── */}
+          {tab === "ashtapati" && (
+            <AshtapatiTab story={story} />
+          )}
+
+          {/* ── COSTUMES ── */}
+          {tab === "costumes" && (
+            <div className="space-y-5">
+              <Card>
+                <CardHeader className="pb-3">
+                  <CardTitle className="font-serif text-lg text-primary flex items-center gap-2">
+                    <Star size={17} /> Costume Guide
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {story.mainCharacters.map((char, i) => {
+                    const costumeType = getCostumeType(char.role);
+                    return (
+                      <div key={i} className="border border-border rounded-lg p-4 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <h4 className="font-medium text-sm text-foreground">{char.name}</h4>
+                          <Badge variant="outline" className="text-xs">{char.role}</Badge>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-muted-foreground">
+                          <div><span className="font-medium text-foreground">Vesha:</span> {costumeType.vesha}</div>
+                          <div><span className="font-medium text-foreground">Headgear:</span> {costumeType.headgear}</div>
+                          <div><span className="font-medium text-foreground">Colours:</span> {costumeType.colours}</div>
+                          <div><span className="font-medium text-foreground">Jewellery:</span> {costumeType.jewellery}</div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                  <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                    <p className="text-xs text-amber-800 leading-relaxed">
+                      <strong>Note:</strong> Costume details vary by Kathakali school (Kalamandalam, Kottarakkara, etc.) and individual performer tradition. The above represents the most commonly used conventions.
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {/* ── MAKEUP ── */}
+          {tab === "makeup" && (
+            <div className="space-y-5">
+              <Card>
+                <CardHeader className="pb-3">
+                  <CardTitle className="font-serif text-lg text-primary flex items-center gap-2">
+                    <Eye size={17} /> Makeup (Chutti) Guide
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {[
+                      { name: "Pacha (Green)", face: "Green base with red lower lip and red accents", usedFor: "Noble heroes — Arjuna, Nala, Krishna", ricePaste: "White chutti frame with red outlines" },
+                      { name: "Kathi (Knife)", face: "Green with red and black knife-like patterns", usedFor: "Anti-heroes — Ravana, Kichaka", ricePaste: "Elaborate white chutti with black inner frame" },
+                      { name: "Thaadi (Beard)", face: "Red, black, or white beard dominates", usedFor: "Warriors, sages, demons", ricePaste: "Beard area built up with rice paste" },
+                      { name: "Kari (Black)", face: "Black base with red and white highlights", usedFor: "Female demons — Surpanakha", ricePaste: "Minimal chutti, black base dominant" },
+                      { name: "Minukku (Polished)", face: "Natural skin tones with subtle highlights", usedFor: "Female characters, sages, messengers", ricePaste: "Delicate chutti with fine lines" },
+                    ].map((m) => (
+                      <div key={m.name} className="border border-border rounded-lg p-3 space-y-1">
+                        <p className="text-sm font-medium text-foreground">{m.name}</p>
+                        <p className="text-xs text-muted-foreground">{m.face}</p>
+                        <p className="text-xs text-primary">Used for: {m.usedFor}</p>
+                        <p className="text-xs text-muted-foreground">Chutti: {m.ricePaste}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                    <p className="text-xs text-amber-800 leading-relaxed">
+                      <strong>About Chutti:</strong> The rice-paste frame (chutti) takes 2–3 hours to apply. It is made from rice flour and lime water, shaped into elaborate patterns around the face. Each character type has a distinct chutti style that helps the audience identify the character instantly.
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {/* ── PERFORMANCE ── */}
+          {tab === "performance" && (
             <div className="space-y-5">
               {/* Full performance */}
               <Card className="border-primary/20 bg-primary/5">
@@ -337,196 +578,148 @@ export default function StoryDetail() {
             </div>
           )}
 
-          {/* ── LEARN ── */}
-          {tab === "learn" && (
-            <div className="space-y-5">
-              {/* Characters with makeup guide */}
-              <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="font-serif text-lg text-primary flex items-center gap-2">
-                    <Users size={17} /> Character & Costume Guide
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-5">
-                  {story.mainCharacters.map((char, i) => {
-                    const mv = getMovementGuide(char.role);
-                    return (
-                      <div key={i} className="border border-border rounded-lg p-4 space-y-3">
-                        <div className="flex items-start justify-between gap-2">
-                          <div>
-                            <h4 className="font-serif font-bold text-base text-foreground">{char.name}</h4>
-                            <Badge variant="outline" className={`text-xs mt-1 ${categoryColor[story.category] ?? ""}`}>{char.role}</Badge>
-                          </div>
-                        </div>
-                        <p className="text-xs text-muted-foreground leading-relaxed">{char.description}</p>
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-                          {[
-                            { label: "Posture", value: mv.posture },
-                            { label: "Eyes", value: mv.eyes },
-                            { label: "Hands", value: mv.hands },
-                            { label: "Walk", value: mv.walk },
-                          ].map(({ label, value }) => (
-                            <div key={label} className="bg-muted/40 rounded p-2 space-y-0.5">
-                              <p className="text-xs font-semibold text-primary uppercase tracking-wide">{label}</p>
-                              <p className="text-xs text-muted-foreground leading-snug">{value}</p>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </CardContent>
-              </Card>
-
-              {/* Storytelling modes */}
-              <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="font-serif text-base text-primary flex items-center gap-2">
-                    <BookMarked size={16} /> Storytelling Learning Modes
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    {[
-                      { level: "Beginner", color: "border-emerald-200 bg-emerald-50", text: "Focus on the story's main arc: beginning → complication → resolution. Read the summary and follow the scene order without worrying about technique." },
-                      { level: "Intermediate", color: "border-amber-200 bg-amber-50", text: "Identify each character by their makeup and costume type. Watch how the performer switches between characters in the same scene." },
-                      { level: "Advanced", color: "border-rose-200 bg-rose-50",      text: "Study the sopanam song cycles, mudra sequences, and emotional transitions. Map each scene to its corresponding raga and navarasas." },
-                    ].map(({ level, color, text }) => (
-                      <div key={level} className={`border rounded-lg p-4 space-y-2 ${color}`}>
-                        <p className="text-sm font-bold text-foreground">{level}</p>
-                        <p className="text-xs text-muted-foreground leading-relaxed">{text}</p>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Song learning */}
-              <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="font-serif text-base text-primary flex items-center gap-2">
-                    <Music size={16} /> Sopanam Song Learning
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  {story.sopanamSongs.map((song, i) => (
-                    <div key={i} className="border border-border rounded-lg p-4 space-y-3">
-                      <div className="flex items-center justify-between gap-2">
-                        <h4 className="font-medium text-sm text-foreground">{song.title}</h4>
-                        <Badge variant="outline" className="text-xs">{song.scene}</Badge>
-                      </div>
-                      <p className="text-xs text-muted-foreground italic leading-relaxed">"{song.meaning}"</p>
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                        {["Context", "Pronunciation", "Slow Mode", "Repeat Mode"].map(mode => (
-                          <div key={mode} className="text-center p-2 bg-muted/40 rounded text-xs text-muted-foreground border border-border">
-                            {mode}
-                          </div>
-                        ))}
-                      </div>
-                      <p className="text-xs text-muted-foreground">
-                        <span className="font-medium text-foreground">Learning note:</span> This song is sung in the{" "}
-                        {["Bhairavi", "Kalyani", "Todi", "Kambhoji", "Shankarabharanam"][i % 5]} raga.
-                        The emotional mood is{" "}
-                        {["devotional and tender", "heroic and urgent", "sorrowful and introspective", "joyful and celebratory", "dramatic and intense"][i % 5]}.
-                      </p>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-            </div>
-          )}
-
-          {/* ── PRACTICE ── */}
-          {tab === "practice" && (
-            <div className="space-y-5">
-              {/* Mudras used */}
-              <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="font-serif text-lg text-primary flex items-center gap-2">
-                    <Hand size={17} /> Mudras in This Story
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  {relatedMudras.length > 0 ? (
-                    relatedMudras.map((mudra) => (
-                      <Link key={mudra.id} href={`/practice?mudra=${mudra.id}`}>
-                        <div className="flex items-center justify-between p-3 rounded-md border border-border hover:border-primary/40 hover:bg-muted/30 transition-colors group cursor-pointer">
-                          <div>
-                            <p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">{mudra.name}</p>
-                            <p className="text-xs text-muted-foreground">{mudra.meaning}</p>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs text-muted-foreground hidden sm:block">Practice</span>
-                            <ChevronRight size={14} className="text-muted-foreground group-hover:text-primary" />
-                          </div>
-                        </div>
-                      </Link>
-                    ))
-                  ) : (
-                    <p className="text-sm text-muted-foreground">The mudras in this story (
-                      {story.mudrasUsed.join(", ")}
-                    ) are available in the Mudra Library.</p>
-                  )}
-                  <Link href="/library">
-                    <Button variant="outline" size="sm" className="w-full mt-1 text-primary border-primary/30 hover:bg-primary hover:text-primary-foreground">
-                      View Full Mudra Library
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-
-              {/* Learning path */}
-              <Card>
-                <CardHeader className="pb-3">
-                  <CardTitle className="font-serif text-base text-primary flex items-center gap-2">
-                    <GraduationCap size={16} /> Your Learning Path for {story.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3">
-                    {[
-                      { step: 1, label: "Read the story", desc: "Understand the narrative arc and major characters", done: true },
-                      { step: 2, label: "Watch a performance", desc: "Search YouTube for a full Kathakali performance", done: false },
-                      { step: 3, label: `Learn ${story.mudrasUsed.length} mudras`, desc: "Practice each hand gesture in the Practice Studio", done: false },
-                      { step: 4, label: "Study the sopanam songs", desc: `Learn the ${story.sopanamSongs.length} associated songs in the Learn tab`, done: false },
-                      { step: 5, label: "Ask Guru Ananda", desc: "Use the Guru Chat to ask questions about any part of the story", done: false },
-                    ].map(({ step, label, desc, done }) => (
-                      <div key={step} className={`flex gap-3 items-start p-3 rounded-md border ${done ? "border-emerald-200 bg-emerald-50/50" : "border-border"}`}>
-                        <div className={`w-7 h-7 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5 ${done ? "bg-emerald-500 text-white" : "bg-primary/10 text-primary"}`}>
-                          {done ? "✓" : step}
-                        </div>
-                        <div>
-                          <p className="text-sm font-medium text-foreground">{label}</p>
-                          <p className="text-xs text-muted-foreground">{desc}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* CTA buttons */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <Link href="/practice">
-                  <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90 gap-2">
-                    <Zap size={15} /> Go to Practice Studio
-                  </Button>
-                </Link>
-                <Link href="/teacher">
-                  <Button variant="outline" className="w-full border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground gap-2">
-                    <BookMarked size={15} /> Ask Guru Ananda
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          )}
-
-          {/* ── QUIZ ── */}
-          {tab === "quiz" && (
-            <QuizPanel story={story} />
-          )}
         </motion.div>
       </AnimatePresence>
+    </div>
+  );
+}
+
+/* ─── COSTUME TYPE HELPER ───────────────────────────────────────────────────── */
+function getCostumeType(role: string) {
+  const r = role.toLowerCase();
+  if (r.includes("heroine") || r.includes("wife") || r.includes("mother") || r.includes("queen") || r.includes("female"))
+    return { vesha: "Minukku (polished)", headgear: "Delicate crown or hair bun with flowers", colours: "Soft pastels, gold, white", jewellery: "Temple jewellery, nose ring, bangles" };
+  if (r.includes("divine") || r.includes("god") || r.includes("avatar"))
+    return { vesha: "Pacha (green)", headgear: "Tall golden crown (muttuka)", colours: "Emerald green, gold, red", jewellery: "Heavy gold ornaments, sacred thread" };
+  if (r.includes("villain") || r.includes("demon") || r.includes("antagonist"))
+    return { vesha: "Kathi (knife)", headgear: "Demon crown with extended peaks", colours: "Red, black, green patches", jewellery: "Demon-style heavy ornaments, fangs" };
+  if (r.includes("devotee") || r.includes("student") || r.includes("sage"))
+    return { vesha: "Minukku white beard", headgear: "Simple turban or bare head", colours: "White, ochre, saffron", jewellery: "Rudraksha beads, simple staff" };
+  return { vesha: "Pacha (green) — Heroic", headgear: "Kiritam (divine crown)", colours: "Green, gold, red", jewellery: "Gold armlets, necklaces, sacred thread" };
+}
+
+/* ─── ASHTAPATI TAB ────────────────────────────────────────────────────── */
+function AshtapatiTab({ story }: { story: import("@/lib/stories").KathakaliStory }) {
+  // Map story's ashtapadiIds to full Ashtapadi records
+  const relatedAshtapadis = story.ashtapadiIds
+    .map((id) => ashtapadiSongs.find((a) => a.id === id))
+    .filter(Boolean);
+
+  if (relatedAshtapadis.length === 0) {
+    return (
+      <div className="space-y-5">
+        <Card>
+          <CardContent className="p-8 text-center space-y-3">
+            <Sparkles size={32} className="mx-auto text-muted-foreground/30" />
+            <h3 className="font-serif font-bold text-lg text-foreground">No Ashtapadis Documented</h3>
+            <p className="text-sm text-muted-foreground max-w-md mx-auto">
+              This Aattakatha does not have any verified Ashtapadi (Gita Govinda) songs mapped to it yet. Ashtapadi usage varies by performance tradition.
+            </p>
+            <Link href="/ashtapati">
+              <Button variant="outline" size="sm" className="mt-2 text-primary border-primary/30 hover:bg-primary hover:text-primary-foreground">
+                Browse All Ashtapadis
+              </Button>
+            </Link>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-5">
+      {relatedAshtapadis.map((song) => (
+        <Card key={song!.id} className="border-border overflow-hidden">
+          <CardHeader className="pb-3 bg-amber-50/40">
+            <div className="flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <Sparkles size={16} className="text-amber-600" />
+                  <CardTitle className="font-serif text-lg text-foreground">{song!.title}</CardTitle>
+                </div>
+                <p className="text-xs text-muted-foreground">{song!.sanskrit} · {song!.composer}, {song!.era}</p>
+              </div>
+              <div className="flex gap-1 flex-wrap justify-end">
+                <Badge variant="outline" className="text-xs bg-amber-50 text-amber-700">{song!.raga}</Badge>
+                <Badge variant="outline" className="text-xs">{song!.tala}</Badge>
+                <Badge variant="outline" className={`text-xs ${song!.difficulty === "Beginner" ? "bg-emerald-50 text-emerald-700" : song!.difficulty === "Intermediate" ? "bg-amber-50 text-amber-700" : "bg-rose-50 text-rose-700"}`}>{song!.difficulty}</Badge>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-5">
+            {/* Opening line */}
+            <div className="bg-muted/30 rounded-lg p-4 space-y-2">
+              <p className="text-xs font-semibold text-primary uppercase tracking-wide">Opening Line</p>
+              <p className="text-sm font-medium text-foreground italic">"{song!.openingLine}"</p>
+              <p className="text-xs text-muted-foreground">Pronunciation: {song!.pronunciationGuide}</p>
+            </div>
+
+            {/* Meaning */}
+            <div className="space-y-1">
+              <p className="text-xs font-semibold text-primary uppercase tracking-wide">Meaning</p>
+              <p className="text-sm text-muted-foreground leading-relaxed">{song!.meaning}</p>
+            </div>
+
+            {/* Word-by-word */}
+            <div className="space-y-2">
+              <p className="text-xs font-semibold text-primary uppercase tracking-wide">Word-by-Word Breakdown</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {song!.wordByWord.map((w, i) => (
+                  <div key={i} className="border border-border rounded-md p-2 space-y-0.5">
+                    <p className="text-sm font-medium text-foreground">{w.word}</p>
+                    <p className="text-xs text-muted-foreground">{w.meaning}</p>
+                    <p className="text-[10px] text-muted-foreground/60 italic">{w.pronunciation}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* AI Explanation */}
+            <div className="bg-primary/5 border border-primary/10 rounded-lg p-4 space-y-2">
+              <p className="text-xs font-semibold text-primary uppercase tracking-wide flex items-center gap-1">
+                <Sparkles size={12} /> AI Guru Explanation
+              </p>
+              <p className="text-sm text-muted-foreground leading-relaxed">{song!.aiExplanation}</p>
+            </div>
+
+            {/* Scene & Character context */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="bg-muted/30 rounded-lg p-3 space-y-1">
+                <p className="text-xs font-semibold text-primary uppercase tracking-wide">Scene</p>
+                <p className="text-sm text-foreground">{song!.scene}</p>
+              </div>
+              <div className="bg-muted/30 rounded-lg p-3 space-y-1">
+                <p className="text-xs font-semibold text-primary uppercase tracking-wide">Character</p>
+                <p className="text-sm text-foreground">{song!.character}</p>
+              </div>
+            </div>
+
+            {/* Mudras & Rasas */}
+            <div className="flex flex-wrap gap-2">
+              {song!.relatedMudras.map((m) => (
+                <Badge key={m} variant="outline" className="text-xs bg-primary/5 text-primary">{m} mudra</Badge>
+              ))}
+              {song!.relatedRasas.map((r) => (
+                <Badge key={r} variant="outline" className="text-xs bg-rose-50 text-rose-700">{r} rasa</Badge>
+              ))}
+            </div>
+
+            {/* CTA */}
+            <div className="flex gap-2">
+              <Link href={`/ashtapadi/${song!.id}`}>
+                <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 gap-1">
+                  <BookOpen size={13} /> Full Lesson
+                </Button>
+              </Link>
+              <Link href="/ashtapati">
+                <Button variant="outline" size="sm" className="border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground">
+                  Browse All
+                </Button>
+              </Link>
+            </div>
+          </CardContent>
+        </Card>
+      ))}
     </div>
   );
 }

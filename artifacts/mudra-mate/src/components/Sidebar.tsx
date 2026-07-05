@@ -28,9 +28,9 @@ export function Sidebar({ onNavigate }: SidebarProps) {
   }, [isAuthenticated]);
 
   const links = [
+    { href: "/basics", label: "Basics of Kathakali", icon: GraduationCap },
     { href: "/", label: "Library", icon: BookOpen },
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { href: "/basics", label: "Basics of Kathakali", icon: GraduationCap },
     { href: "/practice", label: "Practice Studio", icon: Camera },
     { href: "/library", label: "Mudra Library", icon: Library },
     { href: "/sopanam", label: "Sopanam Music", icon: Music },

@@ -386,9 +386,15 @@ function AshtapatiTab() {
     return ashtapadiSongs.filter(
       (song) =>
         song.title.toLowerCase().includes(s) ||
+        song.openingLine.toLowerCase().includes(s) ||
         song.aattakatha.toLowerCase().includes(s) ||
         song.raga.toLowerCase().includes(s) ||
-        song.character.toLowerCase().includes(s)
+        song.tala.toLowerCase().includes(s) ||
+        song.character.toLowerCase().includes(s) ||
+        song.composer.toLowerCase().includes(s) ||
+        song.difficulty.toLowerCase().includes(s) ||
+        song.meaning.toLowerCase().includes(s) ||
+        song.sanskrit.includes(search)
     );
   }, [search]);
 
@@ -432,7 +438,7 @@ function AshtapatiTab() {
       <div className="relative">
         <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
         <Input
-          placeholder="Search Ashtapadis by title, Aattakatha, raga, or character..."
+          placeholder="Search by title, first line, story, raga, tala, character, composer, or difficulty..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="pl-9 bg-card"
