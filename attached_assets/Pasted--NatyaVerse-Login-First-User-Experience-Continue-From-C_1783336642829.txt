@@ -1,0 +1,127 @@
+🎭 NatyaVerse – Login First User Experience
+
+Continue From Current Project
+
+Continue from the current project.
+
+Do NOT restart the project.
+
+Do NOT remove any existing features.
+
+This task is to redesign the user flow so that every user logs in before accessing the platform.
+
+⸻
+
+New User Flow
+
+The application should follow this order:
+
+1. Splash Screen
+2. Welcome Screen
+3. Login / Sign Up
+4. Basics of Kathakali (Home)
+5. Full NatyaVerse Platform
+
+Users should not be able to access the learning pages before logging in.
+
+⸻
+
+Splash Screen
+
+Display for 2–3 seconds:
+
+🎭 NatyaVerse
+
+Where Tradition Meets Intelligent Learning.
+
+Use a smooth animation with a Kerala-inspired background.
+
+⸻
+
+Welcome Screen
+
+Show:
+
+* App logo
+* Brief introduction
+* “Start Learning” button
+
+When the user taps Start Learning, take them directly to the Login page.
+
+⸻
+
+Login Page
+
+Create a professional login page with:
+
+* Email login
+* Password login
+* Sign Up
+* Forgot Password
+* Continue as Guest (optional, with limited access)
+
+This should be the only login screen in the application.
+
+⸻
+
+Remove Duplicate Login Options
+
+There should not be multiple login buttons throughout the app.
+
+Remove any extra login links from the sidebar or other pages.
+
+The sidebar should only appear after the user has successfully logged in.
+
+⸻
+
+After Login
+
+After a successful login, automatically open:
+
+Basics of Kathakali
+
+This becomes the user’s first learning page.
+
+From there, they can navigate to:
+
+* Dashboard
+* Library
+* Practice Studio
+* Mudra Library
+* Sopanam Music
+* Ashtapati Music
+* Guru Chat
+* Achievements
+* Performance Explorer
+
+⸻
+
+Session Management
+
+Keep users logged in securely.
+
+When they reopen the website:
+
+* If already signed in, go directly to their Home page.
+* If signed out, show the Login page.
+
+⸻
+
+Final Testing
+
+Verify that:
+
+* Users cannot access learning pages without logging in.
+* There is only one login entry point.
+* The sidebar appears only after login.
+* All navigation works correctly after authentication.
+
+⸻
+
+Final Goal
+
+Create a clean and professional user experience where every visitor starts with a welcome screen, logs in once, and then enters the complete NatyaVerse learning platform.
+
+🎭 NatyaVerse
+
+Where Tradition Meets Intelligent Learning.

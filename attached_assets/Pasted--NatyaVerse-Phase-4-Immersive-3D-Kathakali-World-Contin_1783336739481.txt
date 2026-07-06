@@ -1,0 +1,190 @@
+🎭 NatyaVerse – Phase 4: Immersive 3D Kathakali World
+
+Continue From Current Project
+
+Continue from the latest checkpoint.
+
+Do NOT restart the project.
+
+Do NOT remove any existing features.
+
+This phase introduces an immersive 3D Kathakali World while preserving the existing learning platform.
+
+⸻
+
+🌍 3D Kathakali World
+
+Create a premium 3D environment where learners can freely explore Kathakali in an interactive virtual space.
+
+Users should be able to:
+
+* Walk through the academy using keyboard, mouse, touch controls, or joystick.
+* Explore different learning zones.
+* Interact with objects and characters.
+* Learn through exploration.
+
+⸻
+
+🏛️ 3D Campus
+
+Build a Kerala-inspired digital campus containing:
+
+* Grand Entrance
+* Reception Hall
+* Basics Academy
+* Mudra Academy
+* Character Academy
+* Music Academy
+* Instrument Academy
+* Costume & Makeup Academy
+* Story Library
+* Performance Theatre
+* AI Guru Hall
+* Digital Museum
+* Achievement Hall
+* My Digital Gurukulam
+* Competition Arena
+
+Every building should be interactive.
+
+⸻
+
+🎮 Character Controls
+
+Provide:
+
+* Virtual Joystick (Mobile)
+* Keyboard Controls (Desktop)
+* Mouse Camera Control
+* Touch Controls
+* Run
+* Walk
+* Jump
+* Rotate Camera
+* Reset Camera
+
+Movement should be smooth and responsive.
+
+⸻
+
+🎭 Interactive NPC Gurus
+
+Place AI Guru characters throughout the academy.
+
+When approached, they can:
+
+* Explain lessons
+* Teach mudras
+* Tell stories
+* Demonstrate expressions
+* Recommend lessons
+* Answer questions
+
+⸻
+
+🎨 3D Kathakali Characters
+
+Create detailed 3D models for:
+
+* Pacha
+* Kathi
+* Chuvanna Thadi
+* Vella Thadi
+* Karutha Thadi
+* Kari
+* Minukku
+
+Allow users to:
+
+* Rotate models
+* Zoom in/out
+* View costumes
+* View makeup details
+* Play animations
+* Read descriptions
+
+⸻
+
+🥁 Interactive Instruments
+
+Create playable 3D models of:
+
+* Chenda
+* Maddalam
+* Chengila
+* Ilathalam
+* Shankh
+
+Users can click or tap to hear authentic sounds (using licensed or original audio).
+
+⸻
+
+🎭 3D Performance Theatre
+
+Create a theatre where users can:
+
+* Watch educational demonstrations
+* Learn stage positions
+* Observe character entrances
+* Understand scene structure
+
+⸻
+
+🌿 Kerala Environment
+
+Include:
+
+* Temple architecture
+* Courtyard
+* Coconut trees
+* Traditional lamps
+* Gardens
+* Stone pathways
+* Ambient lighting
+* Day/Night mode
+
+The design should be inspired by Kerala while remaining optimized for web performance.
+
+⸻
+
+📱 Performance
+
+The 3D world must:
+
+* Work on desktop and mobile devices.
+* Automatically adjust graphics quality based on device capability.
+* Offer a “Low”, “Medium”, and “High” graphics option.
+
+If a device cannot run 3D smoothly, automatically provide a simplified 2D experience instead of crashing.
+
+⸻
+
+⚙️ Technology
+
+Use a modern web-based 3D framework (such as Three.js or Babylon.js) so the experience runs in a browser without requiring users to install additional software.
+
+⸻
+
+🧪 Testing
+
+Before completing this phase:
+
+* Test movement controls.
+* Test all interactive buildings.
+* Test NPC interactions.
+* Test mobile compatibility.
+* Test desktop compatibility.
+* Optimize loading time.
+* Fix rendering issues.
+
+⸻
+
+Final Goal
+
+Create a beautiful, educational, and immersive 3D NatyaVerse World that helps learners explore Kathakali through interaction while keeping the platform fast, stable, and accessible.
+
+🎭 NatyaVerse
+
+Where Tradition Meets Intelligent Learning.
+
+Explore • Learn • Practice • Perform • Master

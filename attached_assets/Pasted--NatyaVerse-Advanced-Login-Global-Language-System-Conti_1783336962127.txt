@@ -1,0 +1,181 @@
+🎭 NatyaVerse – Advanced Login & Global Language System
+
+Continue From Current Project
+
+Continue from the latest checkpoint.
+
+Do NOT restart the project.
+
+Do NOT remove any existing features.
+
+This phase upgrades the Login System into a professional, multilingual onboarding experience.
+
+⸻
+
+1. Single Login System
+
+There must be only one Login & Registration page in the entire application.
+
+Every new user must complete registration before accessing NatyaVerse.
+
+⸻
+
+2. Registration Form
+
+Collect the following information:
+
+Personal Details
+
+* Full Name (Required)
+* Place / City (Required)
+* Country (Required)
+* Date of Birth (Required)
+
+Important:
+
+The Date of Birth must be entered by typing (DD/MM/YYYY or YYYY-MM-DD). Do not force users to use a calendar picker, although an optional calendar icon is acceptable.
+
+Also include:
+
+* Email Address
+* Password
+* Confirm Password
+
+⸻
+
+3. Language Selection
+
+During registration, ask:
+
+Choose Your Preferred Language
+
+Include a searchable list of languages.
+
+Support major world languages, including:
+
+Indian Languages
+
+* English
+* Malayalam
+* Hindi
+* Tamil
+* Telugu
+* Kannada
+* Marathi
+* Gujarati
+* Bengali
+* Punjabi
+* Odia
+* Assamese
+* Sanskrit
+
+European Languages
+
+* German
+* French
+* Spanish
+* Portuguese
+* Italian
+* Dutch
+* Polish
+* Swedish
+* Norwegian
+* Danish
+* Finnish
+* Greek
+* Romanian
+* Czech
+* Hungarian
+* Ukrainian
+
+Asian Languages
+
+* Chinese (Simplified)
+* Chinese (Traditional)
+* Japanese
+* Korean
+* Thai
+* Vietnamese
+* Indonesian
+* Malay
+
+Add more languages later using the same localization system.
+
+⸻
+
+4. Persistent Language
+
+After the user selects a language during registration:
+
+* Save it to the user’s profile.
+* Automatically display the interface in that language on future logins.
+* Do not ask for the language again unless the user chooses to change it in Settings.
+
+The selected language should apply consistently across menus, buttons, notifications, and supported lesson content.
+
+⸻
+
+5. Language Settings
+
+Create a Language Settings page where users can:
+
+* Change their preferred language at any time.
+* Preview the language before saving.
+* Restore the default language if desired.
+
+Changing the language should update the interface without affecting user progress.
+
+⸻
+
+6. Localization
+
+Ensure:
+
+* Menus
+* Buttons
+* Navigation
+* Dashboard
+* Notifications
+* Dialog boxes
+* AI responses (where supported)
+* Error messages
+
+are displayed in the selected language whenever translations are available.
+
+For Kathakali-specific terms (such as Mudras, Aattakathas, Ragas, Talas, and character names), keep the original names while providing translated explanations where appropriate.
+
+⸻
+
+7. User Profile
+
+Display the user’s:
+
+* Name
+* Country
+* Preferred Language
+* Learning Progress
+
+Allow them to edit these details later from the Profile page.
+
+⸻
+
+8. Final Testing
+
+Before completing this phase:
+
+* Verify registration works.
+* Verify only one login page exists.
+* Verify typed Date of Birth is saved correctly.
+* Verify the selected language persists after logout and login.
+* Verify changing the language updates the interface correctly.
+* Verify existing features continue to work.
+
+⸻
+
+Official Brand
+
+🎭 NatyaVerse
+
+Where Tradition Meets Intelligent Learning.
+
+Explore • Learn • Practice • Perform • Master

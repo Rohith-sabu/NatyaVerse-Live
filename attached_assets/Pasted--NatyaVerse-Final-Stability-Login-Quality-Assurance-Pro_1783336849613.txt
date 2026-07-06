@@ -1,0 +1,193 @@
+🎭 NatyaVerse – Final Stability, Login & Quality Assurance Project
+
+Continue From Current Project
+
+Continue from the latest checkpoint.
+
+Do NOT restart the project.
+
+Do NOT remove any completed features.
+
+This phase focuses on stability, reliability, and user experience before adding any more features.
+
+⸻
+
+1. Single Login System (Highest Priority)
+
+There must be only ONE login page in the entire application.
+
+User Flow
+
+1. Splash Screen
+2. Welcome Screen
+3. Login / Sign Up
+4. Basics of Kathakali (Home)
+5. Dashboard & Remaining Features
+
+Do NOT place login buttons inside:
+
+* Sidebar
+* Dashboard
+* Library
+* Practice Studio
+* Music Sections
+* Achievements
+* Any other page
+
+After a successful login, users should stay signed in until they explicitly log out.
+
+⸻
+
+2. Route & Navigation Verification
+
+Check every navigation route.
+
+Verify that all sidebar items open correctly:
+
+* Basics of Kathakali
+* Dashboard
+* Library
+* Practice Studio
+* Mudra Library
+* Sopanam Music
+* Ashtapati Music
+* Character Academy
+* Instruments Academy
+* Performance Explorer
+* Guru Chat
+* My Digital Gurukulam
+* Achievements
+* Settings
+
+No page should return:
+
+* Blank screen
+* White page
+* 404 error
+* Loading loop
+* Broken link
+* Missing component
+
+⸻
+
+3. Bug Prevention
+
+Before completing this phase:
+
+* Fix all navigation bugs.
+* Fix routing issues.
+* Fix loading issues.
+* Fix layout problems.
+* Fix responsive issues.
+* Fix duplicate components.
+* Remove unused pages.
+* Remove placeholder routes.
+* Prevent crashes caused by missing data.
+
+Every feature should be tested before being marked complete.
+
+⸻
+
+4. Preserve Existing Features
+
+Do NOT overwrite or remove:
+
+* 3D World
+* Basics of Kathakali
+* Library
+* Practice Studio
+* Mudra Library
+* Sopanam Music
+* Ashtapati Music
+* Character Academy
+* Instrument Academy
+* Performance Explorer
+* AI Guru
+* My Digital Gurukulam
+* Achievements
+
+Merge all modules into one seamless application.
+
+⸻
+
+5. Data Safety
+
+Ensure:
+
+* User progress is saved.
+* Bookmarks are saved.
+* Notes are saved.
+* Achievements are saved.
+* Certificates remain available after logging in again.
+
+⸻
+
+6. Performance
+
+Optimize:
+
+* Faster loading
+* Smooth page transitions
+* Efficient routing
+* Mobile performance
+* Tablet performance
+* Desktop performance
+
+⸻
+
+7. Final Testing Checklist
+
+Before this phase is complete, verify:
+
+✅ Login works correctly
+
+✅ Only one login page exists
+
+✅ Logout works correctly
+
+✅ Every sidebar menu opens correctly
+
+✅ Library works without errors
+
+✅ 3D World launches correctly
+
+✅ AI Guru works
+
+✅ Dashboard works
+
+✅ Music modules work
+
+✅ Achievements work
+
+✅ No blank pages
+
+✅ No broken links
+
+✅ No major bugs
+
+⸻
+
+Final Requirement
+
+This phase is about quality over quantity.
+
+Do not add new features until the existing platform is stable, polished, and fully functional.
+
+After testing, provide a summary including:
+
+* Bugs fixed
+* Routes repaired
+* Features verified
+* Remaining issues (if any)
+
+⸻
+
+Official Brand
+
+🎭 NatyaVerse
+
+Where Tradition Meets Intelligent Learning.
+
+Explore • Learn •Practice • Perform • Master
+
+Important: Focus on making the application stable, reliable, and production-ready. Every existing feature should work correctly before further expansion.

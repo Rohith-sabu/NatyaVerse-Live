@@ -1,0 +1,177 @@
+🎭 NatyaVerse – Login & Onboarding (Part 2)
+
+Continue From Current Project
+
+Continue from the latest checkpoint.
+
+Do NOT restart the project.
+
+Do NOT remove any existing features.
+
+This phase focuses on creating a premium first-time user experience after login.
+
+⸻
+
+1. Welcome Wizard
+
+After a user logs in for the first time, launch a guided setup wizard.
+
+Display:
+
+👋 Welcome to NatyaVerse!
+
+“Let’s personalize your Kathakali learning journey.”
+
+⸻
+
+2. User Profile Setup
+
+Ask the user to complete:
+
+* Full Name
+* Nickname (Optional)
+* Country
+* State
+* City (Optional)
+* Age Group
+* Preferred Language
+* Learning Goal
+
+Learning Goal options:
+
+* Beginner
+* Student
+* Performer
+* Teacher
+* Researcher
+* Kathakali Enthusiast
+
+⸻
+
+3. Experience Level
+
+Ask:
+
+How much Kathakali experience do you have?
+
+Options:
+
+* Completely New
+* Beginner
+* Intermediate
+* Advanced
+* Professional Performer
+
+The AI should personalize the learning path based on this answer.
+
+⸻
+
+4. Personal Dashboard
+
+After setup, automatically create a personal dashboard showing:
+
+* Welcome message
+* Today’s lesson
+* Continue Learning
+* Practice Reminder
+* Progress Summary
+* Learning Streak
+* AI Recommendation
+
+⸻
+
+5. Interactive App Tour
+
+On the first login only, guide the user through:
+
+* Basics of Kathakali
+* Dashboard
+* Library
+* Practice Studio
+* Mudra Library
+* Sopanam Music
+* Ashtapati Music
+* Performance Explorer
+* Guru Chat
+* My Digital Gurukulam
+* Achievements
+
+Allow users to skip or replay the tour later.
+
+⸻
+
+6. Daily Learning Goal
+
+Ask the user:
+
+How much time can you practice each day?
+
+Options:
+
+* 10 Minutes
+* 20 Minutes
+* 30 Minutes
+* 45 Minutes
+* 60 Minutes
+* More than 1 Hour
+
+The AI should create a suitable study schedule.
+
+⸻
+
+7. Notification Preferences
+
+Allow users to choose whether they want reminders for:
+
+* Daily Practice
+* Weekly Revision
+* New Lessons
+* Competitions
+* Achievements
+
+⸻
+
+8. Welcome Completion
+
+After setup is complete, display:
+
+🎉 Welcome to NatyaVerse!
+
+Your personal AI Kathakali Guru is ready.
+
+Then automatically open:
+
+Basics of Kathakali
+
+This becomes the user’s permanent starting page after login.
+
+⸻
+
+9. Future Logins
+
+For returning users:
+
+* Skip the setup wizard.
+* Go directly to their personalized dashboard or last lesson.
+* Restore progress automatically.
+
+⸻
+
+Final Testing
+
+Verify that:
+
+* The onboarding wizard appears only for first-time users.
+* Returning users are not asked to repeat setup.
+* User preferences and progress are saved correctly.
+* All existing features continue to work without changes.
+
+⸻
+
+Official Brand
+
+🎭 NatyaVerse
+
+Where Tradition Meets Intelligent Learning.
+
+Explore • Learn • Practice • Perform • Master

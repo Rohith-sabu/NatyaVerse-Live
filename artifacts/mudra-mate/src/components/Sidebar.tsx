@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { Home, Camera, Library, MessageCircle, Trophy, User, Flame, BookOpen, LayoutDashboard, Music, Sparkles, GraduationCap } from "lucide-react";
+import { Camera, Library, MessageCircle, Trophy, User, Flame, BookOpen, LayoutDashboard, Music, Sparkles, GraduationCap, Boxes } from "lucide-react";
 import { useAuth } from "@workspace/replit-auth-web";
 import { useEffect, useState, useRef } from "react";
 import { fetchStats } from "@/lib/api";
@@ -30,12 +30,13 @@ export function Sidebar({ onNavigate, onLoginClick }: SidebarProps) {
 
   const links = [
     { href: "/basics", label: "Basics of Kathakali", icon: GraduationCap },
-    { href: "/", label: "Library", icon: BookOpen },
+    { href: "/story-library", label: "Library", icon: BookOpen },
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { href: "/practice", label: "Practice Studio", icon: Camera },
     { href: "/library", label: "Mudra Library", icon: Library },
     { href: "/sopanam", label: "Sopanam Music", icon: Music },
     { href: "/ashtapadi", label: "Ashtapati Music", icon: Sparkles },
+    { href: "/gurukulam", label: "3D Gurukulam", icon: Boxes },
     { href: "/teacher", label: "Guru Chat", icon: MessageCircle },
     { href: "/achievements", label: "Achievements", icon: Trophy },
   ];
@@ -49,15 +50,15 @@ export function Sidebar({ onNavigate, onLoginClick }: SidebarProps) {
           🎭
         </div>
         <div>
-          <h1 className="font-serif font-bold text-base text-foreground leading-tight">Kathakali</h1>
-          <p className="text-xs text-muted-foreground">Learning</p>
+          <h1 className="font-serif font-bold text-base text-foreground leading-tight">NatyaVerse</h1>
+          <p className="text-xs text-muted-foreground">Where Tradition Meets Intelligent Learning</p>
         </div>
       </div>
 
       <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
         {links.map((link) => {
-          const isActive = link.href === "/"
-            ? location === "/" || location.startsWith("/stories")
+          const isActive = link.href === "/story-library"
+            ? location === "/story-library" || location.startsWith("/stories")
             : link.href === "/library"
               ? location === "/library" || location.startsWith("/mudra")
               : link.href === "/ashtapadi"

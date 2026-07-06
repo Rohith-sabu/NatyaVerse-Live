@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { index, jsonb, pgTable, timestamp, varchar } from "drizzle-orm/pg-core";
+import { index, integer, jsonb, pgTable, timestamp, varchar } from "drizzle-orm/pg-core";
 
 // (IMPORTANT) This table is mandatory for Replit Auth, don't drop it.
 export const sessionsTable = pgTable(
@@ -19,7 +19,12 @@ export const usersTable = pgTable("users", {
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
   displayName: varchar("display_name"),
+  city: varchar("city"),
+  country: varchar("country"),
   dateOfBirth: timestamp("date_of_birth", { withTimezone: true }),
+  preferredLanguage: varchar("preferred_language").default("en"),
+  experienceLevel: varchar("experience_level").default("beginner"),
+  dailyGoalMinutes: integer("daily_goal_minutes").default(20),
   profileImageUrl: varchar("profile_image_url"),
   passwordHash: varchar("password_hash"),
   authProvider: varchar("auth_provider").notNull().default("local"),

@@ -1,0 +1,205 @@
+🎭 NatyaVerse – Phase 5: Advanced 3D Interactive Experience
+
+Continue From Current Project
+
+Continue from the latest checkpoint.
+
+Do NOT restart the project.
+
+Do NOT remove any existing features.
+
+Expand the existing 3D Kathakali World into a fully interactive virtual learning experience.
+
+⸻
+
+🌏 Interactive Kerala Village
+
+Create a beautiful Kerala-inspired environment surrounding the academy.
+
+Include:
+
+* Traditional Temple
+* Nalukettu House
+* Koothambalam (Traditional Theatre)
+* Temple Pond
+* Coconut Groves
+* Village Pathways
+* Lamp Courtyard
+* Banyan Tree
+* River
+* Sunset and Sunrise Lighting
+* Seasonal Rain Effect (optional)
+
+Users should be able to freely walk around and explore.
+
+⸻
+
+🎭 Interactive Koothambalam
+
+Create a fully explorable Kathakali theatre.
+
+Users can:
+
+* Walk onto the stage.
+* Stand backstage.
+* Explore costume preparation rooms.
+* Learn how performances are organized.
+* Watch educational demonstrations.
+
+⸻
+
+👑 Character Interaction
+
+Each Kathakali character becomes interactive.
+
+When a user approaches a character:
+
+* Character greets the learner.
+* AI explains the role.
+* Shows costume details.
+* Shows facial makeup.
+* Demonstrates expressions.
+* Shows important mudras.
+* Displays famous stories.
+
+⸻
+
+🎨 Costume Experience
+
+Create a Costume Studio.
+
+Allow users to:
+
+* Rotate costumes in 360°
+* Zoom in
+* Explore ornaments
+* Learn costume names
+* Learn makeup layers
+* Compare character styles
+
+⸻
+
+🥁 Instrument Practice Hall
+
+Create a dedicated instrument room.
+
+Interactive instruments:
+
+* Chenda
+* Maddalam
+* Chengila
+* Ilathalam
+* Shankh
+
+Allow users to:
+
+* Click instruments
+* Hear sounds
+* Learn playing techniques
+* Watch demonstrations
+
+⸻
+
+📚 Story World
+
+Transform every Kathakali story into an interactive location.
+
+Examples:
+
+* Kalyanasougandhikam
+* Nalacharitham
+* Duryodhana Vadham
+* Kiratham
+* Keechakavadham
+* Dakshayagam
+* Kalyana Saugandhikam
+* Santanagopalam
+
+Each story area should include:
+
+* Story introduction
+* Characters
+* Timeline
+* Music
+* AI explanation
+
+⸻
+
+🤖 Smart AI Guide
+
+The AI Guru should accompany learners.
+
+Capabilities:
+
+* Give directions
+* Explain nearby locations
+* Recommend lessons
+* Suggest quizzes
+* Answer questions
+* Encourage daily practice
+
+⸻
+
+🗺️ Interactive Mini Map
+
+Display a live mini map showing:
+
+* Current position
+* Learning buildings
+* Completed lessons
+* Quest markers
+* Practice locations
+
+⸻
+
+🎯 Learning Missions
+
+Introduce educational missions.
+
+Examples:
+
+* Learn 5 Mudras
+* Visit Character Academy
+* Complete Story Quiz
+* Learn an Ashtapati
+* Explore Instrument Hall
+
+Award XP and badges upon completion.
+
+⸻
+
+🌟 Performance Optimization
+
+Ensure the 3D environment:
+
+* Loads efficiently.
+* Maintains smooth frame rates.
+* Supports desktop, tablet, and mobile.
+* Provides graphics quality settings.
+* Falls back to a simplified mode on low-powered devices.
+
+⸻
+
+🧪 Testing
+
+Before completing this phase:
+
+* Verify all buildings are accessible.
+* Verify NPC interactions.
+* Verify joystick and keyboard controls.
+* Verify camera movement.
+* Verify quests.
+* Fix all bugs.
+* Ensure compatibility across supported devices.
+
+⸻
+
+Final Goal
+
+Create a rich, immersive 3D learning world where users feel like they are exploring a living Kathakali academy while learning authentic traditions in an engaging and interactive way.
+
+🎭 NatyaVerse
+
+Where Tradition Meets Intelligent Learning.
+
+Explore • Learn • Practice • Perform • Master

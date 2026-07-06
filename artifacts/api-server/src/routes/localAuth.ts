@@ -21,9 +21,9 @@ function setSessionCookie(res: Response, sid: string) {
   });
 }
 
-/* ─── Register with name + date of birth ─── */
+/* ─── Register with full profile ─── */
 router.post("/local-auth/register", async (req: Request, res: Response) => {
-  const { name, dateOfBirth } = req.body;
+  const { name, dateOfBirth, city, country, language } = req.body;
 
   if (!name || typeof name !== "string" || name.trim().length < 2) {
     res.status(400).json({ error: "Name must be at least 2 characters" });
@@ -35,12 +35,11 @@ router.post("/local-auth/register", async (req: Request, res: Response) => {
   }
 
   const trimmedName = name.trim();
-  // Use a simple deterministic "password" derived from name + dob for uniqueness
   const passwordSeed = `${trimmedName.toLowerCase()}:${dateOfBirth}`;
   const passwordHash = await bcrypt.hash(passwordSeed, 10);
+  const dobDate = new Date(dateOfBirth);
 
   // Check if user already exists by displayName + dateOfBirth
-  const dobDate = new Date(dateOfBirth);
   const existing = await db
     .select()
     .from(usersTable)
@@ -60,12 +59,12 @@ router.post("/local-auth/register", async (req: Request, res: Response) => {
         user: {
           id: existing[0].id,
           email: existing[0].email ?? null,
-          firstName: existing[0].firstName ?? null,
+          firstName: existing[0].firstName ?? existing[0].displayName ?? null,
           lastName: existing[0].lastName ?? null,
           profileImageUrl: existing[0].profileImageUrl ?? null,
         },
         access_token: "",
-        refresh_token: null,
+        refresh_token: undefined,
         expires_at: Math.floor(Date.now() / 1000) + 86400 * 7,
       };
       const sid = await createSession(sessionData);
@@ -75,14 +74,17 @@ router.post("/local-auth/register", async (req: Request, res: Response) => {
     }
   }
 
-  // Create new user
+  // Create new user with full profile
   const id = crypto.randomUUID();
   const [newUser] = await db
     .insert(usersTable)
     .values({
       id,
       displayName: trimmedName,
+      city: city?.trim() || null,
+      country: country?.trim() || null,
       dateOfBirth: dobDate,
+      preferredLanguage: language || "en",
       passwordHash,
       authProvider: "local",
     })
@@ -97,7 +99,7 @@ router.post("/local-auth/register", async (req: Request, res: Response) => {
       profileImageUrl: newUser.profileImageUrl ?? null,
     },
     access_token: "",
-    refresh_token: null,
+    refresh_token: undefined,
     expires_at: Math.floor(Date.now() / 1000) + 86400 * 7,
   };
 
@@ -151,7 +153,7 @@ router.post("/local-auth/login", async (req: Request, res: Response) => {
       profileImageUrl: user.profileImageUrl ?? null,
     },
     access_token: "",
-    refresh_token: null,
+    refresh_token: undefined,
     expires_at: Math.floor(Date.now() / 1000) + 86400 * 7,
   };
 

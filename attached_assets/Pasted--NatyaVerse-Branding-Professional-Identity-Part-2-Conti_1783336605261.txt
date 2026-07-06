@@ -1,0 +1,157 @@
+🎭 NatyaVerse – Branding & Professional Identity (Part 2)
+
+Continue From Current Project
+
+Continue from the latest checkpoint.
+
+Do NOT restart the project.
+
+Do NOT remove any existing features.
+
+This phase focuses on transforming NatyaVerse into a professionally branded educational platform.
+
+⸻
+
+1. Professional Welcome Screen
+
+Create a beautiful welcome experience.
+
+Display:
+
+🎭 NatyaVerse
+
+Where Tradition Meets Intelligent Learning.
+
+Include:
+
+* Elegant Kerala-inspired artwork
+* Smooth logo animation
+* Loading progress
+* “Start Learning” button
+* “Log In” button
+* “Create Account” button
+
+⸻
+
+2. Official Logo
+
+Design a premium logo featuring:
+
+* Kathakali face inspiration
+* Traditional Kerala colors
+* Modern minimalist style
+* Circular app icon
+* Favicon for browsers
+
+Use the same logo consistently throughout the application.
+
+⸻
+
+3. Browser Identity
+
+Update:
+
+* Browser tab title
+* Favicon
+* SEO title
+* Meta description
+* Open Graph metadata
+* Progressive Web App name
+
+Everything should display:
+
+NatyaVerse
+
+⸻
+
+4. About NatyaVerse
+
+Create an About page including:
+
+* Vision
+* Mission
+* Purpose
+* History of the project
+* Preservation of Kathakali heritage
+* AI-assisted learning philosophy
+
+Include the official tagline:
+
+Where Tradition Meets Intelligent Learning.
+
+⸻
+
+5. Professional Footer
+
+Add a footer containing:
+
+* NatyaVerse logo
+* Copyright notice
+* Privacy Policy
+* Terms of Service
+* Contact
+* Feedback
+* Version number
+
+⸻
+
+6. Loading Experience
+
+Replace generic loading screens with:
+
+Loading NatyaVerse…
+
+Include elegant animations inspired by Kerala culture.
+
+⸻
+
+7. Error Pages
+
+Create custom pages for:
+
+* 404 Not Found
+* Network Error
+* Server Error
+
+Maintain NatyaVerse branding and provide navigation back to the Home page.
+
+⸻
+
+8. Global Theme
+
+Apply a consistent design system:
+
+* Kerala-inspired color palette
+* Elegant typography
+* Consistent icons
+* Unified spacing
+* Smooth animations
+* Responsive layouts
+
+Every page should feel like part of one premium platform.
+
+⸻
+
+9. Verification
+
+After completing this phase:
+
+* Confirm that NatyaVerse appears consistently across the application.
+* Ensure there are no visible branding inconsistencies.
+* Verify that all existing features continue to work without changes.
+
+⸻
+
+Final Instruction
+
+Continue from the current project only.
+
+Do not overwrite previous work.
+
+Focus on polishing the brand identity while preserving all existing functionality.
+
+🎭 NatyaVerse
+
+Where Tradition Meets Intelligent Learning.
+
+Explore • Learn • Practice • Perform • Master

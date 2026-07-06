@@ -42,7 +42,8 @@ function getMovementGuide(role: string) {
 
 /* ─── TABS ───────────────────────────────────────────────────── */
 type Tab = "story" | "characters" | "mudras" | "sopanam" | "ashtapati" | "costumes" | "makeup" | "performance";
-const TABS: { id: Tab; label: string; icon: React.ElementType }[] = [
+type IconComponent = React.ComponentType<{ size?: number; className?: string }>;
+const TABS: { id: Tab; label: string; icon: IconComponent }[] = [
   { id: "story",       label: "Story",           icon: BookOpen },
   { id: "characters",  label: "Characters",      icon: Users },
   { id: "mudras",      label: "Mudras",          icon: Hand },

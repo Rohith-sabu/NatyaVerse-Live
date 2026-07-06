@@ -1,0 +1,188 @@
+🎭 NatyaVerse – Final Production Release & Completion
+
+Official Brand
+
+🎭 NatyaVerse
+
+Where Tradition Meets Intelligent Learning.
+
+⸻
+
+Final Objective
+
+This is the final production phase.
+
+Do not restart the project.
+
+Do not redesign the application.
+
+Do not remove any completed features.
+
+Instead, combine every completed phase into one stable, polished, production-ready platform.
+
+⸻
+
+Preserve Everything
+
+Keep and integrate all existing modules, including:
+
+* Single Login & Registration
+* Language Selection
+* Basics of Kathakali
+* Dashboard
+* Library
+* Mudra Library
+* Sopanam Music
+* Ashtapati Music
+* Character Academy
+* Instruments Academy
+* Performance Explorer
+* 3D Kathakali World
+* AI Guru
+* Practice Studio
+* My Digital Gurukulam
+* Achievements
+* Settings
+* User Profile
+
+Everything should work as one seamless application.
+
+⸻
+
+Quality Standards
+
+The application should be:
+
+* Stable
+* Bug-free as far as practical
+* Fast
+* Responsive
+* Professional
+* Easy to use
+* Accessible
+* Scalable
+* Secure
+* Production-ready
+
+⸻
+
+Authentication
+
+There must be only one login and registration flow.
+
+Users cannot access learning modules before logging in.
+
+Registration should include:
+
+* Full Name
+* Place / City
+* Country
+* Date of Birth (typed by the user)
+* Email
+* Password
+* Preferred Language
+
+After login, users should automatically enter Basics of Kathakali.
+
+⸻
+
+Multilingual Experience
+
+Use the language selected during registration throughout the application wherever translations are available.
+
+Allow users to change the language later from Settings without losing their progress.
+
+⸻
+
+Content Quality
+
+Only include authentic and verified Kathakali educational material.
+
+If content is not yet available, mark it as:
+
+* Coming Soon
+* Under Review
+
+Do not generate unverified traditional information.
+
+⸻
+
+3D Experience
+
+Ensure the 3D World:
+
+* Loads correctly
+* Has smooth movement
+* Supports mobile and desktop
+* Includes graphics quality options
+* Does not affect the stability of the rest of the platform
+
+If a device cannot support 3D well, automatically switch to a simplified experience instead of crashing.
+
+⸻
+
+Final Testing
+
+Before considering the project complete:
+
+* Verify every route.
+* Verify every sidebar item.
+* Verify the Library opens correctly.
+* Verify the Dashboard.
+* Verify the 3D World.
+* Verify AI Guru.
+* Verify Sopanam Music.
+* Verify Ashtapati Music.
+* Verify Character Academy.
+* Verify Instruments Academy.
+* Verify Practice Studio.
+* Verify Achievements.
+* Verify login, logout, and language persistence.
+* Remove duplicate pages.
+* Remove broken links.
+* Remove placeholder navigation.
+* Fix all critical bugs.
+
+⸻
+
+Deployment
+
+Prepare the application for deployment as:
+
+* Public Website
+* Progressive Web App (PWA)
+* Future Android App
+* Future iOS App
+
+After a successful production build:
+
+* Confirm the application builds without errors.
+* Provide deployment instructions.
+* If hosted through Replit, provide the deployment/share link.
+
+⸻
+
+Final Vision
+
+NatyaVerse should become a trusted digital platform for learning Kathakali by combining authentic traditional knowledge with modern technology in a beautiful, reliable, and beginner-friendly experience.
+
+Always prioritize:
+
+* Authenticity
+* Stability
+* Accessibility
+* Performance
+* Ease of learning
+* Respect for Kathakali traditions
+
+⸻
+
+Official Brand
+
+🎭 NatyaVerse
+
+Where Tradition Meets Intelligent Learning.
+
+Explore • Learn • Practice • Perform • Master
+
+Final Instruction: Complete the project professionally. Focus on quality, reliability, and maintainability before adding new features. Ensure all existing modules work together as one polished application.

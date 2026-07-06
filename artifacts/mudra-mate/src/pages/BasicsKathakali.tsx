@@ -5,12 +5,12 @@ import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   BookOpen, Music, Sparkles, ChevronRight, GraduationCap,
-  Volume2, Globe, Hand, Star, Clock, Award, Play,
+  Volume2, Globe, Hand, Star, Clock, Award, Play, Drum,
 } from "lucide-react";
 import { Link } from "wouter";
 
 export default function BasicsKathakali() {
-  const [activeSection, setActiveSection] = useState<"kathakali" | "sopanam" | "ashtapati">("kathakali");
+  const [activeSection, setActiveSection] = useState<"kathakali" | "sopanam" | "ashtapati" | "instruments">("kathakali");
 
   return (
     <div className="p-6 max-w-5xl mx-auto space-y-6 pb-20">
@@ -34,7 +34,7 @@ export default function BasicsKathakali() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.05 }}
-        className="grid grid-cols-1 sm:grid-cols-3 gap-3"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
       >
         <SectionCard
           id="kathakali"
@@ -63,6 +63,15 @@ export default function BasicsKathakali() {
           subtitle="Gita Govinda verses in Kathakali"
           color="bg-pink-100 text-pink-700"
         />
+        <SectionCard
+          id="instruments"
+          active={activeSection}
+          onClick={setActiveSection}
+          icon={<Drum size={20} />}
+          title="Kathakali Instruments"
+          subtitle="Chenda, Maddalam, Cymbals & more"
+          color="bg-emerald-100 text-emerald-700"
+        />
       </motion.div>
 
       {/* Content */}
@@ -77,6 +86,7 @@ export default function BasicsKathakali() {
           {activeSection === "kathakali" && <KathakaliBasics />}
           {activeSection === "sopanam" && <SopanamBasics />}
           {activeSection === "ashtapati" && <AshtapatiBasics />}
+          {activeSection === "instruments" && <InstrumentsBasics />}
         </motion.div>
       </AnimatePresence>
     </div>
@@ -86,7 +96,7 @@ export default function BasicsKathakali() {
 function SectionCard({
   id, active, onClick, icon, title, subtitle, color,
 }: {
-  id: string; active: string; onClick: (id: "kathakali" | "sopanam" | "ashtapati") => void;
+  id: string; active: string; onClick: (id: "kathakali" | "sopanam" | "ashtapati" | "instruments") => void;
   icon: React.ReactNode; title: string; subtitle: string; color: string;
 }) {
   const isActive = active === id;
@@ -323,6 +333,119 @@ function AshtapatiBasics() {
       <Link href="/ashtapadi">
         <Button className="w-full gap-2"><ChevronRight size={16} /> Explore Ashtapati Music Academy</Button>
       </Link>
+    </div>
+  );
+}
+
+/* ─── INSTRUMENTS BASICS ──────────────────────────────────────────────────────────────────── */
+function InstrumentsBasics() {
+  const instruments = [
+    {
+      name: "Chenda",
+      malayalam: "ചെണ്ട",
+      type: "Percussion",
+      description: "A cylindrical drum with a single head, played with two sticks. The Chenda is the dominant percussion instrument in Kathakali, providing powerful beats for combat and dramatic scenes. It commands the rhythm and drives the intensity of the performance.",
+      playingStyle: "The Chenda player (Chenda Vadyakar) uses two sticks to strike the drum head. The right hand plays fast rhythmic patterns while the left hand provides the bass thump. Different strokes produce distinct sounds: the deep 'thud' (thudi) for gravity, the sharp 'pop' (para) for excitement.",
+      sceneUsage: "Combat scenes, heroic entries, dramatic confrontations, and high-energy sequences.",
+      difficulty: "Very Advanced — requires years of training",
+    },
+    {
+      name: "Maddalam",
+      malayalam: "മട്ടലം",
+      type: "Percussion",
+      description: "A barrel-shaped double-headed drum played with hands. The Maddalam provides a fuller, richer tone than the Chenda and is essential for softer, lyrical scenes. It complements the Chenda and adds depth to the musical texture.",
+      playingStyle: "Played with both hands on the two drum heads. The fingers and palms produce a range of tones from deep resonant bass to sharp high notes. The player must synchronize complex rhythms with the Chenda while supporting the vocalists.",
+      sceneUsage: "Love scenes, devotional sequences, soft emotional moments, and transitional passages.",
+      difficulty: "Advanced — complex hand coordination required",
+    },
+    {
+      name: "Idakka (Ilathalam)",
+      malayalam: "ഇഡക്ക / ഇലതാളം",
+      type: "Percussion",
+      description: "Small bronze cymbals that provide the high-frequency metallic shimmer in the Kathakali orchestra. The Idakka player marks the tala (rhythmic cycle) and adds brilliance to climactic moments.",
+      playingStyle: "Held in each hand and struck together. The player must maintain precise timing with the Chenda and Maddalam while marking the structural beats of the tala. Subtle variations in striking technique change the tone.",
+      sceneUsage: "Tala marking, climactic emphasis, transition signals, and all standard rhythmic cycles.",
+      difficulty: "Intermediate — requires excellent timing",
+    },
+    {
+      name: "Chengila",
+      malayalam: "ചെങ്ങില",
+      type: "Percussion",
+      description: "A large gong struck with a wooden mallet. The Chengila marks major structural transitions in the performance and signals important character entries. Its deep, resonant sound commands attention.",
+      playingStyle: "Struck with a padded mallet at specific moments: character entries, scene transitions, and climactic beats. The player must anticipate the flow of the performance and strike precisely at the right instant.",
+      sceneUsage: "Character entries, scene openings, climactic moments, and structural transitions.",
+      difficulty: "Intermediate — requires deep knowledge of performance structure",
+    },
+    {
+      name: "Vocals (Ponnani)",
+      malayalam: "പാടകർ / പൊന്നാണി",
+      type: "Voice",
+      description: "The lead singer (Ponnani) narrates the story through Sanskrit and Malayalam songs (padams). The second singer (Singidi) supports with harmony and fills. Together they guide the entire emotional arc of the performance.",
+      playingStyle: "Sopanam singing uses a nasal, resonant tone with elaborate ornamentation (gamakas). The singer must convey the rasa (emotion) through voice alone, modulating between softness and power as the scene demands.",
+      sceneUsage: "Every scene — the vocalist is the primary storyteller throughout.",
+      difficulty: "Very Advanced — mastery of ragas, talas, and dramatic expression",
+    },
+    {
+      name: "Kuzhithalam",
+      malayalam: "കുഴിതാളം",
+      type: "Percussion",
+      description: "A pair of small cymbals used in the Keli (preliminary orchestra) section before the main performance. They provide a lighter, more playful accompaniment during the opening invocation.",
+      playingStyle: "Played with delicate finger strikes. The Kuzhithalam provides a crisp, bright accompaniment that sets the devotional mood for the Keli.",
+      sceneUsage: "Keli (preliminary music), opening invocations, and light devotional passages.",
+      difficulty: "Beginner — relatively accessible for new students",
+    },
+  ];
+
+  return (
+    <div className="space-y-4">
+      <Card className="border-emerald-200 bg-emerald-50">
+        <CardContent className="p-6 space-y-4">
+          <h3 className="font-serif font-bold text-lg flex items-center gap-2">
+            <Drum size={18} className="text-emerald-600" />
+            Kathakali Orchestra (Melam)
+          </h3>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            The Kathakali orchestra, known as the <strong>Melam</strong>, is a compact ensemble that creates the entire sonic landscape of a performance. Typically consisting of two vocalists, two Chenda players, two Maddalam players, and one Idakka/Chengila player, the Melam can number 5–8 musicians. Every instrument serves a specific dramatic purpose, and together they create music that is both ancient and immediate.
+          </p>
+        </CardContent>
+      </Card>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {instruments.map((inst, i) => (
+          <Card key={i} className="border-border">
+            <CardContent className="p-4 space-y-2.5">
+              <div className="flex items-center justify-between">
+                <h4 className="font-serif font-bold text-sm">{inst.name}</h4>
+                <Badge variant="outline" className="text-[10px]">{inst.type}</Badge>
+              </div>
+              <p className="text-xs text-emerald-700 font-medium">{inst.malayalam}</p>
+              <p className="text-xs text-muted-foreground leading-relaxed">{inst.description}</p>
+              <div className="pt-1 space-y-1">
+                <p className="text-[11px] text-muted-foreground"><strong className="text-foreground">Playing:</strong> {inst.playingStyle}</p>
+                <p className="text-[11px] text-muted-foreground"><strong className="text-foreground">Scenes:</strong> {inst.sceneUsage}</p>
+              </div>
+              <Badge variant="secondary" className="text-[10px] mt-1">{inst.difficulty}</Badge>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      <Card className="border-primary/20 bg-primary/5">
+        <CardContent className="p-5 space-y-3">
+          <h3 className="font-serif font-bold text-base flex items-center gap-2">
+            <GraduationCap size={18} className="text-primary" />
+            Becoming a Melam Musician
+          </h3>
+          <p className="text-sm text-muted-foreground">
+            Training in Kathakali music traditionally begins at the Kalamandalam (arts academy) or under a guru (teacher). Students spend years mastering their instrument before joining a performance ensemble. The Chenda and Maddalam require the most training (8–12 years), while Idakka and Chengila can be learned in 3–5 years.
+          </p>
+          <div className="flex gap-2 flex-wrap">
+            <Badge variant="outline">Kalamandalam, Thrissur</Badge>
+            <Badge variant="outline">Margi, Thiruvananthapuram</Badge>
+            <Badge variant="outline">Unnayi Varrier Smaraka Kalanilayam</Badge>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }

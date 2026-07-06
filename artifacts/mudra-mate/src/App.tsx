@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import { Sidebar } from "@/components/Sidebar";
 import LoginModal from "@/components/LoginModal";
+import OnboardingWizard from "@/components/OnboardingWizard";
 import StoryLibrary from "@/pages/StoryLibrary";
 import StoryDetail from "@/pages/StoryDetail";
 import Dashboard from "@/pages/Dashboard";
@@ -15,6 +16,7 @@ import SopanamLibrary from "@/pages/SopanamLibrary";
 import AshtapadiAcademy from "@/pages/AshtapadiAcademy";
 import AshtapadiDetail from "@/pages/AshtapadiDetail";
 import BasicsKathakali from "@/pages/BasicsKathakali";
+import Gurukulam3D from "@/pages/Gurukulam3D";
 import TeacherChat from "@/pages/TeacherChat";
 import Achievements from "@/pages/Achievements";
 import Profile from "@/pages/Profile";
@@ -62,15 +64,24 @@ function RedirectToBasics() {
 function Router() {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
+  const [showOnboarding, setShowOnboarding] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return !localStorage.getItem("natyaverse-onboarding-done");
+  });
   const closeSidebar = useCallback(() => setMobileSidebarOpen(false), []);
   const openLogin = useCallback(() => setLoginOpen(true), []);
   const closeLogin = useCallback(() => setLoginOpen(false), []);
   const handleLoginSuccess = useCallback(() => {
     window.location.reload();
   }, []);
+  const completeOnboarding = useCallback(() => {
+    localStorage.setItem("natyaverse-onboarding-done", "true");
+    setShowOnboarding(false);
+  }, []);
 
   return (
     <>
+      {showOnboarding && <OnboardingWizard onComplete={completeOnboarding} />}
       <LoginModal open={loginOpen} onClose={closeLogin} onSuccess={handleLoginSuccess} />
       <div className="flex h-screen w-full bg-background overflow-hidden">
         {/* Mobile sidebar overlay */}
@@ -106,13 +117,14 @@ function Router() {
             </button>
             <div className="flex items-center gap-2">
               <span className="text-lg">🎭</span>
-              <span className="font-serif font-bold text-foreground">Kathakali Learning</span>
+              <span className="font-serif font-bold text-foreground">NatyaVerse</span>
             </div>
           </div>
 
           <main className="flex-1 overflow-y-auto">
             <Switch>
               <Route path="/" component={RedirectToBasics} />
+              <Route path="/story-library" component={StoryLibrary} />
               <Route path="/stories/:id" component={StoryDetail} />
               <Route path="/dashboard">
                 {() => <AuthGuard onLoginClick={openLogin}><Dashboard /></AuthGuard>}
@@ -126,6 +138,7 @@ function Router() {
               <Route path="/ashtapadi" component={AshtapadiAcademy} />
               <Route path="/ashtapadi/:id" component={AshtapadiDetail} />
               <Route path="/basics" component={BasicsKathakali} />
+              <Route path="/gurukulam" component={Gurukulam3D} />
               <Route path="/teacher">
                 {() => <AuthGuard onLoginClick={openLogin}><TeacherChat /></AuthGuard>}
               </Route>
