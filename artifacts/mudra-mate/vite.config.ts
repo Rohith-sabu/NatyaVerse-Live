@@ -27,9 +27,8 @@ export default defineConfig({
             m.devBanner(),
           ),
         ]
-      : []),
-  ],
-  resolve: {
+ ],
+    resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "src"),
       "@assets": path.resolve(import.meta.dirname, "..", "..", "attached_assets"),
