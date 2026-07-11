@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import path from "path";
 
 const rawPort = process.env.PORT || "3000";
+const port = Number(rawPort);
 const basePath = process.env.BASE_PATH || "./";
 
 if (!basePath) {
